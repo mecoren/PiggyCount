@@ -307,6 +307,8 @@ void main() {
         importData: cloud,
       );
       expect(result.entityDeletedCount, 1, reason: '只有预算（无外部引用）能删，其余 5 个仍被引用');
+      expect(result.unappliedEntityDeleteCount, 5,
+          reason: '被拦下的实体必须回传结果层，调用方据此跳过回传，否则会把它们推回云端');
       expect((await db.select(db.accounts).get()), hasLength(1),
           reason: '仍被交易/周期规则引用 → 保留，不留悬空外键');
       expect((await db.select(db.categories).get()), hasLength(2),
@@ -467,6 +469,7 @@ void main() {
         importData: cloud,
       );
       expect(result.entityDeletedCount, 6);
+      expect(result.unappliedEntityDeleteCount, 0);
       expect(result.deletedCount, 0, reason: 'deletedCount 只统计交易行删除');
       expect(result.totalCount, 6);
 
@@ -508,6 +511,7 @@ void main() {
         importData: cloud,
       );
       expect(result.entityDeletedCount, 0);
+      expect(result.unappliedEntityDeleteCount, 0);
 
       final selected = <SyncChange>[
         SyncChange(
@@ -528,10 +532,37 @@ void main() {
         importData: cloud,
       );
       expect(r2.entityDeletedCount, 1);
+      expect(r2.unappliedEntityDeleteCount, 0);
 
       final changes = await tracked.changeTracker!.getUnpushedChanges();
       expect(changes.where((c) => c.action == 'delete'), isEmpty,
           reason: '删除来自云端权威快照，登记成待推送 change 就是幻影变更');
+    });
+
+    test('汇率覆盖业务键非法 → 计为未应用，供回传守卫拦截', () async {
+      await seedLedger();
+      final cloud = cloudWithout();
+      final result = await service.applySyncChanges(
+        repo: repo,
+        ledgerId: 1,
+        selectedChanges: <SyncChange>[
+          SyncChange(
+            type: SyncChangeType.deleted,
+            entityDelete: const SyncEntityDelete(
+              kind: SyncEntityKind.rateOverride,
+              localId: 0,
+              syncId: 'rate-bad',
+              name: 'USD/CNY',
+              bizKey: 'not-a-pair',
+            ),
+            selected: true,
+          ),
+        ],
+        importData: cloud,
+      );
+      expect(result.entityDeletedCount, 0);
+      expect(result.unappliedEntityDeleteCount, 1,
+          reason: '删除没落地就不能 force 回传，否则对端已删的覆盖会被推回去');
     });
   });
 }

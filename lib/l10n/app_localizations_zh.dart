@@ -6867,8 +6867,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get syncPreviewEntityDeletedHint => '云端已删除，勾选后一并删除本地';
 
   @override
-  String syncSkippedPublishUnselectedChange(int count) {
-    return '有 $count 个账本存在你未勾选的云端变更，已跳过回传（这些变更本轮不会生效，下次同步会再次提示）';
+  String syncSkippedPublishUnappliedChange(int count) {
+    return '有 $count 个账本存在本轮未生效的云端变更，已跳过回传（未勾选或本地仍被引用，下次同步会再次提示）';
   }
 
   @override
@@ -16067,8 +16067,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get syncPreviewEntityDeletedHint => '雲端已刪除，勾選後一併刪除本機';
 
   @override
-  String syncSkippedPublishUnselectedChange(int count) {
-    return '有 $count 個帳本存在你未勾選的雲端變更，已跳過回傳（這些變更本輪不會生效，下次同步會再次提示）';
+  String syncSkippedPublishUnappliedChange(int count) {
+    return '有 $count 個帳本存在本輪未生效的雲端變更，已跳過回傳（未勾選或本機仍被引用，下次同步會再次提示）';
   }
 
   @override

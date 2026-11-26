@@ -1499,6 +1499,20 @@ class _CloudSyncPageState extends ConsumerState<CloudSyncPage> {
                                                     selected.isEmpty) {
                                                   continue;
                                                 }
+                                                block.status.value =
+                                                    l10n.syncBlockingApplying;
+                                                final result = await syncManager
+                                                    .applyPreviewChanges(
+                                                  ledgerId: ledger.id,
+                                                  selectedChanges: selected,
+                                                  importData:
+                                                      previewResult.importData,
+                                                );
+                                                totalInserted +=
+                                                    result.totalCount;
+                                                // 回传守卫：未勾选的删除/新增，
+                                                // 以及勾了但未应用的实体删除，
+                                                // 都不能被 force 回传反转。
                                                 if (StartupSyncChecker
                                                     .shouldSkipMergePublish(
                                                   previewExists: true,
@@ -1512,21 +1526,13 @@ class _CloudSyncPageState extends ConsumerState<CloudSyncPage> {
                                                           .unselectedAddedCount(
                                                     preview,
                                                   ),
+                                                  unappliedEntityDeleteCount:
+                                                      result
+                                                          .unappliedEntityDeleteCount,
                                                 )) {
                                                   skipPublishLedgerIds
                                                       .add(ledger.id);
                                                 }
-                                                block.status.value =
-                                                    l10n.syncBlockingApplying;
-                                                final result = await syncManager
-                                                    .applyPreviewChanges(
-                                                  ledgerId: ledger.id,
-                                                  selectedChanges: selected,
-                                                  importData:
-                                                      previewResult.importData,
-                                                );
-                                                totalInserted +=
-                                                    result.totalCount;
                                                 // merge-then-publish:
                                                 // 交易合并同样只记录待回传
                                                 mergedLedgerIds.add(ledger.id);
@@ -1695,7 +1701,7 @@ class _CloudSyncPageState extends ConsumerState<CloudSyncPage> {
                                           context,
                                           title: l10n.mineDownloadComplete,
                                           message: skippedPublishCount > 0
-                                              ? '${l10n.mineDownloadResult(totalInserted)}\n\n${l10n.syncSkippedPublishUnselectedChange(skippedPublishCount)}'
+                                              ? '${l10n.mineDownloadResult(totalInserted)}\n\n${l10n.syncSkippedPublishUnappliedChange(skippedPublishCount)}'
                                               : l10n.mineDownloadResult(
                                                   totalInserted),
                                         );

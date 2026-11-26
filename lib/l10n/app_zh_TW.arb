@@ -2771,8 +2771,8 @@
     }
   },
   "syncPreviewEntityDeletedHint": "雲端已刪除，勾選後一併刪除本機",
-  "syncSkippedPublishUnselectedChange": "有 {count} 個帳本存在你未勾選的雲端變更，已跳過回傳（這些變更本輪不會生效，下次同步會再次提示）",
-  "@syncSkippedPublishUnselectedChange": {
+  "syncSkippedPublishUnappliedChange": "有 {count} 個帳本存在本輪未生效的雲端變更，已跳過回傳（未勾選或本機仍被引用，下次同步會再次提示）",
+  "@syncSkippedPublishUnappliedChange": {
     "placeholders": {
       "count": {
         "type": "int"

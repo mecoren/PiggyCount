@@ -21,6 +21,16 @@ void main() {
         reason: 'added 是云端独有、本地没有的行；不导入就回传会把云端这一行删掉',
       );
     });
+    test('勾选了但未应用的实体删除 → 跳过回传', () {
+      expect(
+        StartupSyncChecker.shouldSkipMergePublish(
+            previewExists: true,
+            unselectedDeletedCount: 0,
+            unappliedEntityDeleteCount: 1),
+        isTrue,
+        reason: '实体仍在本地，force 回传会把对端已删的实体重新推回云端',
+      );
+    });
     test('未勾选的修改不拦回传（用户选择保留本地值）', () {
       expect(
         StartupSyncChecker.shouldSkipMergePublish(

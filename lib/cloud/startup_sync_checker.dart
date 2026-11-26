@@ -888,6 +888,11 @@ class StartupSyncChecker {
   /// 因此共用本守卫。未勾选的 modified 不拦：那是用户选择保留本地值，
   /// 回传本地正是该选择的落地。
   ///
+  /// 还有「勾选了实体删除、但 apply 阶段没删掉」（合并后仍被本地引用 /
+  /// 汇率业务键非法 / 仓储删除失败）：实体仍在本地，照常回传同样会把对端
+  /// 已删的实体重新推回云端。这类未应用条数由 [SyncApplyResult] 的
+  /// `unappliedEntityDeleteCount` 带回，一并计入本守卫。
+  ///
   /// **三个调用方必须共用这一个判据**：启动检查的「一键应用」/「逐个确认」，
   /// 以及两个手动合并入口（云同步页「下载同步」、账本页对比合并）。手动入口
   /// 此前直接 `uploadCurrentLedger(force: true)`、绕过了本守卫，等于给了
@@ -896,8 +901,13 @@ class StartupSyncChecker {
     required bool previewExists,
     required int unselectedDeletedCount,
     int unselectedAddedCount = 0,
+    int unappliedEntityDeleteCount = 0,
   }) =>
-      previewExists && (unselectedDeletedCount + unselectedAddedCount) > 0;
+      previewExists &&
+      (unselectedDeletedCount +
+              unselectedAddedCount +
+              unappliedEntityDeleteCount) >
+          0;
 
   /// 预览里「用户未勾选的云端删除」条数（SYNC-05：deleted 默认不勾选）。
   ///
@@ -1186,6 +1196,7 @@ class StartupSyncChecker {
             previewExists: true,
             unselectedDeletedCount: unselectedDeleted,
             unselectedAddedCount: unselectedAddedCount(preview),
+            unappliedEntityDeleteCount: result.unappliedEntityDeleteCount,
           ),
           mergedFromFp: previewResult.cloudFingerprint,
         ));
@@ -1241,8 +1252,8 @@ class StartupSyncChecker {
           applied, candidates.length * 2, entry.cand.ledger.name, totalChanges);
       if (entry.skipPublish) {
         publishSkippedCount++;
-        deps.log('StartupSyncChecker: 账本 ${entry.cand.ledger.name} 存在未应用的'
-            '云端删除/新增，本轮跳过回传（下次启动将再次提示）');
+        deps.log('StartupSyncChecker: 账本 ${entry.cand.ledger.name} 存在未生效的'
+            '云端变更，本轮跳过回传（下次启动将再次提示）');
         applied++;
         continue;
       }
@@ -1258,8 +1269,8 @@ class StartupSyncChecker {
     final uploadFailHint =
         uploadFailCount > 0 ? '；$uploadFailCount 个账本回传云端失败，下次启动可能再次提示' : '';
     final publishSkippedHint = publishSkippedCount > 0
-        ? '；$publishSkippedCount 个账本存在你未勾选的云端变更，已跳过回传'
-            '（这些变更本轮不会生效，如需处理请到云同步页手动操作）'
+        ? '；$publishSkippedCount 个账本存在本轮未生效的云端变更，已跳过回传'
+            '（未勾选或本地仍被引用；如需处理请到云同步页手动操作）'
         : '';
     if (failCount == 0) {
       controller.done('已合并 $successCount 个账本'
@@ -1376,6 +1387,7 @@ class StartupSyncChecker {
                 previewExists: true,
                 unselectedDeletedCount: unselectedDeleted,
                 unselectedAddedCount: unselectedAddedCount(preview),
+                unappliedEntityDeleteCount: result.unappliedEntityDeleteCount,
               ),
               mergedFromFp: previewResult.cloudFingerprint,
             ));
@@ -1441,8 +1453,8 @@ class StartupSyncChecker {
           merged) async {
     for (final entry in merged) {
       if (entry.skipPublish) {
-        deps.log('StartupSyncChecker: 账本 ${entry.cand.ledger.name} 存在未应用'
-            '的云端删除/新增，本轮跳过回传（下次启动将再次提示）');
+        deps.log('StartupSyncChecker: 账本 ${entry.cand.ledger.name} 存在未生效'
+            '的云端变更，本轮跳过回传（下次启动将再次提示）');
         continue;
       }
       await _publishAfterMerge(entry.cand.ledger.id, entry.cand.ledger.name,

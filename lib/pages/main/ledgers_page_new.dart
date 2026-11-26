@@ -1198,6 +1198,7 @@ class _LedgersPageNewState extends ConsumerState<LedgersPageNew> {
       }
 
       var appliedCount = 0;
+      var unappliedEntityDeleteCount = 0;
       if (selected.isNotEmpty) {
         final result = await syncService.applyPreviewChanges(
           ledgerId: ledger.id,
@@ -1205,6 +1206,7 @@ class _LedgersPageNewState extends ConsumerState<LedgersPageNew> {
           importData: previewResult.importData,
         );
         appliedCount = result.totalCount;
+        unappliedEntityDeleteCount = result.unappliedEntityDeleteCount;
       }
 
       // S1 守卫（手动入口版）：用户未勾选的云端删除（交易行 + 账户/分类/
@@ -1217,6 +1219,7 @@ class _LedgersPageNewState extends ConsumerState<LedgersPageNew> {
             StartupSyncChecker.unselectedDeletedCount(preview),
         unselectedAddedCount:
             StartupSyncChecker.unselectedAddedCount(preview),
+        unappliedEntityDeleteCount: unappliedEntityDeleteCount,
       );
 
       // merge-then-publish：合并成功后 force 回传收敛云端指纹
@@ -1239,7 +1242,7 @@ class _LedgersPageNewState extends ConsumerState<LedgersPageNew> {
       showToast(
         context,
         skipPublish
-            ? '${l10n.syncPreviewApplied(appliedCount)}\n${l10n.syncSkippedPublishUnselectedChange(1)}'
+            ? '${l10n.syncPreviewApplied(appliedCount)}\n${l10n.syncSkippedPublishUnappliedChange(1)}'
             : l10n.syncPreviewApplied(appliedCount),
       );
     } catch (e) {

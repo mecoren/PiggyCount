@@ -164,11 +164,17 @@ class SyncApplyResult {
   /// 实体删除实际执行条数（[deletedCount] 只统计交易行删除）。
   final int entityDeletedCount;
 
+  /// 用户勾选但**未能应用**的实体删除条数（合并后仍被本地引用、业务键
+  /// 非法、仓储删除抛错）。它们仍留在本地；若照常 force 回传，会把对端
+  /// 已删的实体重新推回云端 —— 调用方须据此跳过回传。
+  final int unappliedEntityDeleteCount;
+
   const SyncApplyResult({
     this.addedCount = 0,
     this.modifiedCount = 0,
     this.deletedCount = 0,
     this.entityDeletedCount = 0,
+    this.unappliedEntityDeleteCount = 0,
   });
 
   int get totalCount =>
@@ -1402,6 +1408,10 @@ class SyncDiffService {
     }
 
     // ============ deleted: 批量按 syncId 删除 ============
+    // 这里**刻意物理删除**，不走回收站：回收站是「本机用户可撤销」的语义，
+    // 云→本地删除是另一台设备的权威决定。软删还会与「对端重新新增同一
+    // syncId」冲突（transactions.syncId 唯一索引），且从回收站恢复后回传
+    // 会把对端已删的数据复活回云端。恢复能力由对端重新上传提供。
     // 有 syncId 的批量走单条 DELETE WHERE IN;没 syncId 的(老数据)兜底单条
     if (deletedChanges.isNotEmpty) {
       final withSyncIds = <String>[];
@@ -1440,17 +1450,19 @@ class SyncDiffService {
     // 实体删除放在交易删除之后：交易先落定，被引用关系收窄，最后再收敛实体。
     // 顺序不是装饰 —— 引用守卫在 apply 侧按"交易落库后"的引用判定，
     // 放早了会把本轮可删的实体误判成"仍被引用"。
-    final entityDeletedCount = await timed(
+    final entityDeletes = await timed(
         'entityDeletes',
         () => _applyEntityDeletes(
               repo: repo,
               ledgerId: ledgerId,
               selectedChanges: selectedChanges,
             ));
+    final entityDeletedCount = entityDeletes.deleted;
+    final unappliedEntityDeleteCount = entityDeletes.blocked;
 
     logger.info('SyncDiff',
         '变更已应用: 新增=$addedCount, 修改=$modifiedCount, 删除=$deletedCount, '
-        '实体删除=$entityDeletedCount');
+        '实体删除=$entityDeletedCount, 实体删除未应用=$unappliedEntityDeleteCount');
     logPerf('full');
 
     return SyncApplyResult(
@@ -1458,6 +1470,7 @@ class SyncDiffService {
       modifiedCount: modifiedCount,
       deletedCount: deletedCount,
       entityDeletedCount: entityDeletedCount,
+      unappliedEntityDeleteCount: unappliedEntityDeleteCount,
     );
   }
 
@@ -1474,12 +1487,12 @@ class SyncDiffService {
   /// 同一轮即可收敛。
   ///
   /// 代价：用户勾了实体删除但没勾引用它的那些交易变更时，这里会拦下并保留该
-  /// 实体（不留悬空外键）。这种场景下那些交易变更必然处于未勾选态，S1 守卫
-  /// 本来就会拦住回传，所以不会有"删不掉又被推回去"的空转。
+  /// 实体（不留悬空外键）。这类**未应用**的删除会随 [SyncApplyResult] 返回，
+  /// 回传守卫据此跳过回传 —— 否则 force 上传会把对端已删的实体重新推回云端。
   ///
-  /// 单条失败只记日志不中断：一条实体删不掉不该回滚整个账本的合并
+  /// 单条失败 / 业务键非法同样计入 blocked，不中断整个账本的合并
   /// （外层事务会整体回滚，见 `applyPreviewChanges`）。
-  Future<int> _applyEntityDeletes({
+  Future<({int deleted, int blocked})> _applyEntityDeletes({
     required BaseRepository repo,
     required int ledgerId,
     required List<SyncChange> selectedChanges,
@@ -1488,7 +1501,7 @@ class SyncDiffService {
         .where((c) => c.isEntityDelete)
         .map((c) => c.entityDelete!)
         .toList(growable: false);
-    if (targets.isEmpty) return 0;
+    if (targets.isEmpty) return (deleted: 0, blocked: 0);
 
     // 交易删除已在调用方落定，这里读到的引用关系是"合并后"的
     final refs = await repo.getSyncEntityReferences();
@@ -1565,8 +1578,9 @@ class SyncDiffService {
           case SyncEntityKind.rateOverride:
             final parts = (t.bizKey ?? '').split('/');
             if (parts.length != 2) {
+              blocked++;
               logger.warning('SyncDiff',
-                  '汇率覆盖删除跳过：业务键非法 "${t.bizKey}"');
+                  '汇率覆盖删除未应用：业务键非法 "${t.bizKey}"（计入回传守卫）');
               continue;
             }
             await repo.removeOverride(base: parts[0], quote: parts[1]);
@@ -1574,17 +1588,20 @@ class SyncDiffService {
         }
         deleted++;
       } catch (e, st) {
+        blocked++;
         logger.error('SyncDiff',
-            '实体删除失败 ${t.kind.name} id=${t.localId} "${t.name}"', e, st);
+            '实体删除失败 ${t.kind.name} id=${t.localId} "${t.name}"（计入回传守卫）',
+            e,
+            st);
       }
     }
     if (deleted > 0 || blocked > 0) {
       logger.info('SyncDiff',
           '实体镜像删除已应用: $deleted/${targets.length} 条'
-          '${blocked > 0 ? '（另有 $blocked 条因合并后仍被引用而保留）' : ''}'
+          '${blocked > 0 ? '（另有 $blocked 条未应用：仍被引用/业务键非法/删除失败）' : ''}'
           '（账户/分类/标签/预算/周期规则/汇率覆盖，对端已删）');
     }
-    return deleted;
+    return (deleted: deleted, blocked: blocked);
   }
 
   // --- 辅助方法 ---
