@@ -28,12 +28,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiSendConfirmOk => '确认发送';
 
   @override
-  String get noteSensitiveOff => '标记备注为敏感';
-
-  @override
-  String get noteSensitiveOn => '备注已标记为敏感';
-
-  @override
   String get dbEncryptTitle => '整库加密';
 
   @override
@@ -1027,11 +1021,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get importCustomFieldExtraColumns => '其他未识别列（默认忽略，可映射为自定义字段）';
 
   @override
-  String importCustomFieldColumns(int count) {
-    return '已识别 $count 个自定义字段独立列';
-  }
-
-  @override
   String get importCustomFieldColumnsTitle => '确认自定义字段';
 
   @override
@@ -1471,333 +1460,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String categoryLoadFailed(String error) {
     return '加载失败: $error';
   }
-
-  @override
-  String get iconPickerTitle => '选择图标';
-
-  @override
-  String get iconCategoryTransport => '交通';
-
-  @override
-  String get iconCategoryShopping => '购物';
-
-  @override
-  String get iconCategoryEntertainment => '娱乐';
-
-  @override
-  String get iconCategoryLife => '生活';
-
-  @override
-  String get iconCategoryHealth => '健康';
-
-  @override
-  String get iconCategoryEducation => '学习';
-
-  @override
-  String get iconCategoryWork => '工作';
-
-  @override
-  String get iconCategoryFinance => '理财';
-
-  @override
-  String get iconCategoryReward => '奖励';
-
-  @override
-  String get iconCategoryOther => '其他';
-
-  @override
-  String get iconCategoryDining => '餐饮';
-
-  @override
-  String get iconLabelRestaurant => '餐厅';
-
-  @override
-  String get iconLabelLocalDining => '用餐';
-
-  @override
-  String get iconLabelFastfood => '快餐';
-
-  @override
-  String get iconLabelLocalCafe => '咖啡';
-
-  @override
-  String get iconLabelLocalBar => '酒吧';
-
-  @override
-  String get iconLabelCake => '蛋糕';
-
-  @override
-  String get iconLabelLocalPizza => '披萨';
-
-  @override
-  String get iconLabelIcecream => '冰淇淋';
-
-  @override
-  String get iconLabelDirectionsCar => '汽车';
-
-  @override
-  String get iconLabelDirectionsBus => '公交';
-
-  @override
-  String get iconLabelDirectionsSubway => '地铁';
-
-  @override
-  String get iconLabelLocalTaxi => '出租车';
-
-  @override
-  String get iconLabelFlight => '飞机';
-
-  @override
-  String get iconLabelTrain => '火车';
-
-  @override
-  String get iconLabelDirectionsBike => '自行车';
-
-  @override
-  String get iconLabelDirectionsWalk => '步行';
-
-  @override
-  String get iconLabelLocalGasStation => '加油';
-
-  @override
-  String get iconLabelLocalParking => '停车';
-
-  @override
-  String get iconLabelShoppingCart => '购物车';
-
-  @override
-  String get iconLabelShoppingBag => '购物袋';
-
-  @override
-  String get iconLabelStore => '商店';
-
-  @override
-  String get iconLabelLocalMall => '商场';
-
-  @override
-  String get iconLabelLocalGroceryStore => '超市';
-
-  @override
-  String get iconLabelCheckroom => '服装';
-
-  @override
-  String get iconLabelWatch => '手表';
-
-  @override
-  String get iconLabelDiamond => '珠宝';
-
-  @override
-  String get iconLabelMovie => '电影';
-
-  @override
-  String get iconLabelMusicNote => '音乐';
-
-  @override
-  String get iconLabelSportsEsports => '游戏';
-
-  @override
-  String get iconLabelSportsSoccer => '足球';
-
-  @override
-  String get iconLabelSportsBasketball => '篮球';
-
-  @override
-  String get iconLabelTheaterComedy => '娱乐';
-
-  @override
-  String get iconLabelCameraAlt => '摄影';
-
-  @override
-  String get iconLabelPalette => '艺术';
-
-  @override
-  String get iconLabelHome => '居家';
-
-  @override
-  String get iconLabelLocalLaundryService => '洗衣';
-
-  @override
-  String get iconLabelCleaningServices => '清洁';
-
-  @override
-  String get iconLabelPlumbing => '维修';
-
-  @override
-  String get iconLabelElectricalServices => '电工';
-
-  @override
-  String get iconLabelHandyman => '维护';
-
-  @override
-  String get iconLabelPets => '宠物';
-
-  @override
-  String get iconLabelChildCare => '母婴';
-
-  @override
-  String get iconLabelLocalHospital => '医院';
-
-  @override
-  String get iconLabelMedicalServices => '医疗';
-
-  @override
-  String get iconLabelLocalPharmacy => '药店';
-
-  @override
-  String get iconLabelFitnessCenter => '健身';
-
-  @override
-  String get iconLabelSpa => '美容';
-
-  @override
-  String get iconLabelPsychology => '心理';
-
-  @override
-  String get iconLabelFace => '护肤';
-
-  @override
-  String get iconLabelContentCut => '理发';
-
-  @override
-  String get iconLabelSchool => '学校';
-
-  @override
-  String get iconLabelLibraryBooks => '书籍';
-
-  @override
-  String get iconLabelComputer => '电脑';
-
-  @override
-  String get iconLabelPhone => '通讯';
-
-  @override
-  String get iconLabelLanguage => '语言';
-
-  @override
-  String get iconLabelScience => '科学';
-
-  @override
-  String get iconLabelCalculate => '计算';
-
-  @override
-  String get iconLabelBrush => '绘画';
-
-  @override
-  String get iconLabelBusiness => '商务';
-
-  @override
-  String get iconLabelWork => '工作';
-
-  @override
-  String get iconLabelFlashOn => '水电';
-
-  @override
-  String get iconLabelWifi => '网络';
-
-  @override
-  String get iconLabelPhoneAndroid => '手机';
-
-  @override
-  String get iconLabelSmokingRooms => '烟酒';
-
-  @override
-  String get iconLabelFavorite => '捐赠';
-
-  @override
-  String get iconLabelCategory => '其他';
-
-  @override
-  String get iconLabelSalary => '工资';
-
-  @override
-  String get iconLabelBusinessCenter => '商务';
-
-  @override
-  String get iconLabelEngineering => '技术';
-
-  @override
-  String get iconLabelDesignServices => '设计';
-
-  @override
-  String get iconLabelAgriculture => '农业';
-
-  @override
-  String get iconLabelConstruction => '建筑';
-
-  @override
-  String get iconLabelLocalShipping => '物流';
-
-  @override
-  String get iconLabelRestaurantMenu => '餐饮';
-
-  @override
-  String get iconLabelAccountBalance => '银行';
-
-  @override
-  String get iconLabelSavings => '储蓄';
-
-  @override
-  String get iconLabelTrendingUp => '投资';
-
-  @override
-  String get iconLabelPaid => '利息';
-
-  @override
-  String get iconLabelCurrencyExchange => '汇率';
-
-  @override
-  String get iconLabelWallet => '钱包';
-
-  @override
-  String get iconLabelCreditCard => '信用卡';
-
-  @override
-  String get iconLabelAccountBalanceWallet => '余额';
-
-  @override
-  String get iconLabelCardGiftcard => '红包';
-
-  @override
-  String get iconLabelRedeem => '奖金';
-
-  @override
-  String get iconLabelEmojiEvents => '奖励';
-
-  @override
-  String get iconLabelStar => '评级';
-
-  @override
-  String get iconLabelGrade => '等级';
-
-  @override
-  String get iconLabelLoyalty => '积分';
-
-  @override
-  String get iconLabelVolunteerActivism => '礼金';
-
-  @override
-  String get iconLabelCelebration => '庆祝';
-
-  @override
-  String get iconLabelReceiptLong => '报销';
-
-  @override
-  String get iconLabelPartTime => '兼职';
-
-  @override
-  String get iconLabelUndo => '退款';
-
-  @override
-  String get iconLabelMoney => '现金';
-
-  @override
-  String get iconLabelApartment => '租金';
-
-  @override
-  String get iconLabelHandshake => '合作';
-
-  @override
-  String get iconLabelHelp => '未分类';
 
   @override
   String get tooltipSend => '发送';
@@ -2785,12 +2447,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mineCheckUpdate => '检测更新';
 
   @override
-  String get helpCenterOpenInBrowser => '在浏览器中打开';
-
-  @override
-  String get helpCenterLoadFailed => '加载失败，请检查网络';
-
-  @override
   String get helpCenterRetry => '重试';
 
   @override
@@ -2886,15 +2542,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get categoryCustomIconCrop => '裁剪图标';
-
-  @override
-  String get categoryDangerousOperations => '危险操作';
-
-  @override
-  String get categoryDeleteTitle => '删除分类';
-
-  @override
-  String get categoryDeleteSubtitle => '删除后无法恢复';
 
   @override
   String get categorySaveError => '保存失败';
@@ -3820,9 +3467,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get exportCsvHeaderAttachments => '附件';
-
-  @override
-  String get exportCsvHeaderCustomFields => '自定义字段';
 
   @override
   String get exportShareText => 'PiggyCount 导出文件';
@@ -4916,9 +4560,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cloudWebdavRemotePathLabel => '远程路径';
 
   @override
-  String get cloudWebdavRemotePathHelperText => '数据存储的远程目录路径';
-
-  @override
   String get accountsTitle => '资产管理';
 
   @override
@@ -5631,64 +5272,6 @@ class AppLocalizationsZh extends AppLocalizations {
       '小猪记账没有广告、没有会员、完全免费开源。你的每一笔数据都只存在你自己的手机里，不会被上传到任何第三方服务器。';
 
   @override
-  String get aboutPiggyAssets => '小猪家当 PiggyAssets';
-
-  @override
-  String get aboutPiggyAssetsSubtitle => '可视化你的全部资产配置';
-
-  @override
-  String get aboutPiggyAssetsIntro =>
-      '小猪记账侧重日常流水,小猪家当是它的姐妹产品,专注资产配置可视化:跨账户净资产趋势、房产 / 投资 / 加密资产分类、收益率与持仓时长、配置占比一目了然。';
-
-  @override
-  String get aboutPiggyDNS => '小猪域名 PiggyDNS';
-
-  @override
-  String get aboutPiggyDNSSubtitle => '简洁高效的 DNS 管理工具';
-
-  @override
-  String get aboutPiggyDNSIntro =>
-      '如果你的域名分散在 Cloudflare 和阿里云,小猪域名把它们聚合在一处管理:批量改记录、A/AAAA 切换、解析迁移、子域名批量管理 — 不用在两家控制台来回切。';
-
-  @override
-  String get productPromoAndroidTitle => '申请加入内测';
-
-  @override
-  String get productPromoAndroidMessage =>
-      '这款 App 还在 Google Play 内测阶段,需要邀请才能下载。\n\n申请方式:发邮件给我们,告诉我们你的 Google 账号邮箱(必填),以及简单说明使用场景(可选)。我们会在 1-3 天内回复并加你到内测白名单。';
-
-  @override
-  String get productPromoOpenStore => '前往应用商店';
-
-  @override
-  String get productPromoTestFlight => 'TestFlight 内测';
-
-  @override
-  String get productPromoEmailLabel => '申请邮箱(点击复制)';
-
-  @override
-  String get productPromoCopiedToast => '邮箱已复制到剪贴板';
-
-  @override
-  String get productPromoMailUnavailable => '未检测到邮件应用,邮箱已复制到剪贴板,请打开任意邮件应用粘贴发送';
-
-  @override
-  String get productPromoEmailButton => '发送邮件';
-
-  @override
-  String get productPromoWebsiteButton => '前往官网';
-
-  @override
-  String productPromoEmailSubject(String productName) {
-    return '申请内测 - $productName';
-  }
-
-  @override
-  String productPromoEmailBody(String productName) {
-    return '你好,\n\n我希望加入「$productName」的 Google Play 内测,我的 Google 账号邮箱是:\n\n(请填写你的 Gmail / Google 账号邮箱)\n\n谢谢!';
-  }
-
-  @override
   String get logCenterTitle => '日志中心';
 
   @override
@@ -6262,9 +5845,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiPromptEditTitle => '提示词编辑';
 
   @override
-  String get aiPromptEditSubtitle => '自定义AI账单识别提示词';
-
-  @override
   String get aiPromptAdvancedSettings => '高级设置';
 
   @override
@@ -6337,21 +5917,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiPromptVarAccounts => '用户的账户列表（可能为空）';
 
   @override
-  String get aiModelTitle => '文本推理模型';
-
-  @override
   String get aiVisionModelTitle => '视觉模型';
-
-  @override
-  String get aiModelFast => '快速';
-
-  @override
-  String get aiModelAccurate => '准确';
-
-  @override
-  String aiModelSwitched(String modelName) {
-    return '已切换到 $modelName';
-  }
 
   @override
   String get aiCustomBaseUrlHelper =>
@@ -6902,9 +6468,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get attachmentChooseFromGallery => '从相册选择';
-
-  @override
-  String get attachmentMaxReached => '已达到最大附件数量';
 
   @override
   String get attachmentDeleteConfirm => '确定删除此附件？';
@@ -7574,9 +7137,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get accountMetaInfo => '账户信息';
-
-  @override
-  String get accountBalanceTrend => '余额趋势';
 
   @override
   String get accountCategoryBreakdown => '分类统计';
@@ -8615,9 +8175,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get commonNoMatches => '无匹配项';
-
-  @override
   String attachmentCustomIcons(int count) {
     return '自定义图标 ($count)';
   }
@@ -9413,16 +8970,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get savingsGoalSourceManual => '手动累计';
 
   @override
-  String get savingsGoalSourceManualHint => '用「存入 / 取出」自己维护进度。';
-
-  @override
   String get savingsGoalSourceAccount => '关联账户';
 
   @override
   String get savingsGoalAccount => '储蓄账户';
-
-  @override
-  String get savingsGoalAccountHint => '进度跟随该账户余额变化。';
 
   @override
   String get savingsGoalAccountMissing => '账户已不存在';
@@ -9450,12 +9001,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get savingsGoalSaved => '已存';
-
-  @override
-  String get savingsGoalTarget => '目标';
-
-  @override
-  String get savingsGoalRemaining => '还差';
 
   @override
   String get savingsGoalAchieved => '已达成';
@@ -9566,9 +9111,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get configImportOverwriteWarning => '导入将覆盖现有配置，建议先备份当前配置。';
-
-  @override
-  String get attachmentPreviewCloseSemantics => '附件大图预览关闭回执';
 
   @override
   String get appLockPinLengthTitle => 'PIN 长度';
@@ -9684,12 +9226,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get aiSendConfirmOk => '確認傳送';
-
-  @override
-  String get noteSensitiveOff => '標記備註為敏感';
-
-  @override
-  String get noteSensitiveOn => '備註已標記為敏感';
 
   @override
   String get dbEncryptTitle => '整庫加密';
@@ -10685,11 +10221,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get importCustomFieldExtraColumns => '其他未識別欄（預設忽略，可對應為自訂欄位）';
 
   @override
-  String importCustomFieldColumns(int count) {
-    return '已識別 $count 個自訂欄位獨立欄';
-  }
-
-  @override
   String get importCustomFieldColumnsTitle => '確認自訂欄位';
 
   @override
@@ -11129,333 +10660,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String categoryLoadFailed(String error) {
     return '載入失敗: $error';
   }
-
-  @override
-  String get iconPickerTitle => '選擇圖示';
-
-  @override
-  String get iconCategoryTransport => '交通';
-
-  @override
-  String get iconCategoryShopping => '購物';
-
-  @override
-  String get iconCategoryEntertainment => '娛樂';
-
-  @override
-  String get iconCategoryLife => '生活';
-
-  @override
-  String get iconCategoryHealth => '健康';
-
-  @override
-  String get iconCategoryEducation => '學習';
-
-  @override
-  String get iconCategoryWork => '工作';
-
-  @override
-  String get iconCategoryFinance => '理財';
-
-  @override
-  String get iconCategoryReward => '獎勵';
-
-  @override
-  String get iconCategoryOther => '其他';
-
-  @override
-  String get iconCategoryDining => '餐飲';
-
-  @override
-  String get iconLabelRestaurant => '餐廳';
-
-  @override
-  String get iconLabelLocalDining => '用餐';
-
-  @override
-  String get iconLabelFastfood => '快餐';
-
-  @override
-  String get iconLabelLocalCafe => '咖啡';
-
-  @override
-  String get iconLabelLocalBar => '酒吧';
-
-  @override
-  String get iconLabelCake => '蛋糕';
-
-  @override
-  String get iconLabelLocalPizza => '披薩';
-
-  @override
-  String get iconLabelIcecream => '冰淇淋';
-
-  @override
-  String get iconLabelDirectionsCar => '汽車';
-
-  @override
-  String get iconLabelDirectionsBus => '公車';
-
-  @override
-  String get iconLabelDirectionsSubway => '捷運';
-
-  @override
-  String get iconLabelLocalTaxi => '計程車';
-
-  @override
-  String get iconLabelFlight => '飛機';
-
-  @override
-  String get iconLabelTrain => '火車';
-
-  @override
-  String get iconLabelDirectionsBike => '自行車';
-
-  @override
-  String get iconLabelDirectionsWalk => '步行';
-
-  @override
-  String get iconLabelLocalGasStation => '加油';
-
-  @override
-  String get iconLabelLocalParking => '停車';
-
-  @override
-  String get iconLabelShoppingCart => '購物車';
-
-  @override
-  String get iconLabelShoppingBag => '購物袋';
-
-  @override
-  String get iconLabelStore => '商店';
-
-  @override
-  String get iconLabelLocalMall => '商場';
-
-  @override
-  String get iconLabelLocalGroceryStore => '超市';
-
-  @override
-  String get iconLabelCheckroom => '服裝';
-
-  @override
-  String get iconLabelWatch => '手錶';
-
-  @override
-  String get iconLabelDiamond => '珠寶';
-
-  @override
-  String get iconLabelMovie => '電影';
-
-  @override
-  String get iconLabelMusicNote => '音樂';
-
-  @override
-  String get iconLabelSportsEsports => '遊戲';
-
-  @override
-  String get iconLabelSportsSoccer => '足球';
-
-  @override
-  String get iconLabelSportsBasketball => '籃球';
-
-  @override
-  String get iconLabelTheaterComedy => '娛樂';
-
-  @override
-  String get iconLabelCameraAlt => '攝影';
-
-  @override
-  String get iconLabelPalette => '藝術';
-
-  @override
-  String get iconLabelHome => '居家';
-
-  @override
-  String get iconLabelLocalLaundryService => '洗衣';
-
-  @override
-  String get iconLabelCleaningServices => '清潔';
-
-  @override
-  String get iconLabelPlumbing => '維修';
-
-  @override
-  String get iconLabelElectricalServices => '電工';
-
-  @override
-  String get iconLabelHandyman => '維護';
-
-  @override
-  String get iconLabelPets => '寵物';
-
-  @override
-  String get iconLabelChildCare => '母嬰';
-
-  @override
-  String get iconLabelLocalHospital => '醫院';
-
-  @override
-  String get iconLabelMedicalServices => '醫療';
-
-  @override
-  String get iconLabelLocalPharmacy => '藥局';
-
-  @override
-  String get iconLabelFitnessCenter => '健身';
-
-  @override
-  String get iconLabelSpa => '美容';
-
-  @override
-  String get iconLabelPsychology => '心理';
-
-  @override
-  String get iconLabelFace => '護膚';
-
-  @override
-  String get iconLabelContentCut => '理髮';
-
-  @override
-  String get iconLabelSchool => '學校';
-
-  @override
-  String get iconLabelLibraryBooks => '書籍';
-
-  @override
-  String get iconLabelComputer => '電腦';
-
-  @override
-  String get iconLabelPhone => '通訊';
-
-  @override
-  String get iconLabelLanguage => '語言';
-
-  @override
-  String get iconLabelScience => '科學';
-
-  @override
-  String get iconLabelCalculate => '計算';
-
-  @override
-  String get iconLabelBrush => '繪畫';
-
-  @override
-  String get iconLabelBusiness => '商務';
-
-  @override
-  String get iconLabelWork => '工作';
-
-  @override
-  String get iconLabelFlashOn => '水電';
-
-  @override
-  String get iconLabelWifi => '網路';
-
-  @override
-  String get iconLabelPhoneAndroid => '手機';
-
-  @override
-  String get iconLabelSmokingRooms => '煙酒';
-
-  @override
-  String get iconLabelFavorite => '捐贈';
-
-  @override
-  String get iconLabelCategory => '其他';
-
-  @override
-  String get iconLabelSalary => '工資';
-
-  @override
-  String get iconLabelBusinessCenter => '商務';
-
-  @override
-  String get iconLabelEngineering => '技術';
-
-  @override
-  String get iconLabelDesignServices => '設計';
-
-  @override
-  String get iconLabelAgriculture => '農業';
-
-  @override
-  String get iconLabelConstruction => '建築';
-
-  @override
-  String get iconLabelLocalShipping => '物流';
-
-  @override
-  String get iconLabelRestaurantMenu => '餐飲';
-
-  @override
-  String get iconLabelAccountBalance => '銀行';
-
-  @override
-  String get iconLabelSavings => '儲蓄';
-
-  @override
-  String get iconLabelTrendingUp => '投資';
-
-  @override
-  String get iconLabelPaid => '利息';
-
-  @override
-  String get iconLabelCurrencyExchange => '匯率';
-
-  @override
-  String get iconLabelWallet => '錢包';
-
-  @override
-  String get iconLabelCreditCard => '信用卡';
-
-  @override
-  String get iconLabelAccountBalanceWallet => '餘額';
-
-  @override
-  String get iconLabelCardGiftcard => '紅包';
-
-  @override
-  String get iconLabelRedeem => '獎金';
-
-  @override
-  String get iconLabelEmojiEvents => '獎勵';
-
-  @override
-  String get iconLabelStar => '評級';
-
-  @override
-  String get iconLabelGrade => '等級';
-
-  @override
-  String get iconLabelLoyalty => '積分';
-
-  @override
-  String get iconLabelVolunteerActivism => '禮金';
-
-  @override
-  String get iconLabelCelebration => '慶祝';
-
-  @override
-  String get iconLabelReceiptLong => '報銷';
-
-  @override
-  String get iconLabelPartTime => '兼職';
-
-  @override
-  String get iconLabelUndo => '退款';
-
-  @override
-  String get iconLabelMoney => '現金';
-
-  @override
-  String get iconLabelApartment => '租金';
-
-  @override
-  String get iconLabelHandshake => '合作';
-
-  @override
-  String get iconLabelHelp => '未分類';
 
   @override
   String get tooltipSend => '傳送';
@@ -12443,12 +11647,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mineCheckUpdate => '檢測更新';
 
   @override
-  String get helpCenterOpenInBrowser => '在瀏覽器中開啟';
-
-  @override
-  String get helpCenterLoadFailed => '載入失敗，請檢查網路';
-
-  @override
   String get helpCenterRetry => '重試';
 
   @override
@@ -12544,15 +11742,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get categoryCustomIconCrop => '裁剪圖示';
-
-  @override
-  String get categoryDangerousOperations => '危險操作';
-
-  @override
-  String get categoryDeleteTitle => '刪除分類';
-
-  @override
-  String get categoryDeleteSubtitle => '刪除後無法復原';
 
   @override
   String get categorySaveError => '儲存失敗';
@@ -13478,9 +12667,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get exportCsvHeaderAttachments => '附件';
-
-  @override
-  String get exportCsvHeaderCustomFields => '自訂欄位';
 
   @override
   String get exportShareText => 'PiggyCount 匯出檔案';
@@ -14574,9 +13760,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get cloudWebdavRemotePathLabel => '遠端路徑';
 
   @override
-  String get cloudWebdavRemotePathHelperText => '資料儲存的遠端目錄路徑';
-
-  @override
   String get accountsTitle => '資產管理';
 
   @override
@@ -15289,64 +14472,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '小豬記帳沒有廣告、沒有會員、完全免費開源。你的每一筆資料都只存在你自己的手機裡，不會被上傳到任何第三方伺服器。';
 
   @override
-  String get aboutPiggyAssets => '小豬家當 PiggyAssets';
-
-  @override
-  String get aboutPiggyAssetsSubtitle => '視覺化你的全部資產配置';
-
-  @override
-  String get aboutPiggyAssetsIntro =>
-      '小豬記帳側重日常流水,小豬家當是它的姐妹產品,專注資產配置視覺化:跨帳戶淨資產趨勢、房產 / 投資 / 加密資產分類、收益率與持倉時長、配置占比一目了然。';
-
-  @override
-  String get aboutPiggyDNS => '小豬域名 PiggyDNS';
-
-  @override
-  String get aboutPiggyDNSSubtitle => '簡潔高效的 DNS 管理工具';
-
-  @override
-  String get aboutPiggyDNSIntro =>
-      '如果你的域名分散在 Cloudflare 和阿里雲,小豬域名把它們聚合在一處管理:批次改記錄、A/AAAA 切換、解析遷移、子網域批次管理 — 不用在兩家控制台來回切。';
-
-  @override
-  String get productPromoAndroidTitle => '申請加入內測';
-
-  @override
-  String get productPromoAndroidMessage =>
-      '這款 App 還在 Google Play 內測階段,需要邀請才能下載。\n\n申請方式:寄信給我們,告訴我們你的 Google 帳號信箱(必填),以及簡單說明使用場景(選填)。我們會在 1-3 天內回覆並加你到內測白名單。';
-
-  @override
-  String get productPromoOpenStore => '前往應用商店';
-
-  @override
-  String get productPromoTestFlight => 'TestFlight 內測';
-
-  @override
-  String get productPromoEmailLabel => '申請信箱(點擊複製)';
-
-  @override
-  String get productPromoCopiedToast => '信箱已複製到剪貼簿';
-
-  @override
-  String get productPromoMailUnavailable => '未偵測到郵件應用,信箱已複製到剪貼簿,請開啟任意郵件應用貼上寄出';
-
-  @override
-  String get productPromoEmailButton => '寄送郵件';
-
-  @override
-  String get productPromoWebsiteButton => '前往官網';
-
-  @override
-  String productPromoEmailSubject(String productName) {
-    return '申請內測 - $productName';
-  }
-
-  @override
-  String productPromoEmailBody(String productName) {
-    return '你好,\n\n我希望加入「$productName」的 Google Play 內測,我的 Google 帳號信箱是:\n\n(請填寫你的 Gmail / Google 帳號信箱)\n\n謝謝!';
-  }
-
-  @override
   String get logCenterTitle => '日誌中心';
 
   @override
@@ -15920,9 +15045,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get aiPromptEditTitle => '提示詞編輯';
 
   @override
-  String get aiPromptEditSubtitle => '自訂 AI 帳單識別提示詞';
-
-  @override
   String get aiPromptAdvancedSettings => '進階設定';
 
   @override
@@ -15995,21 +15117,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get aiPromptVarAccounts => '使用者的帳戶清單（可能為空）';
 
   @override
-  String get aiModelTitle => '文字推理模型';
-
-  @override
   String get aiVisionModelTitle => '視覺模型';
-
-  @override
-  String get aiModelFast => '快速';
-
-  @override
-  String get aiModelAccurate => '準確';
-
-  @override
-  String aiModelSwitched(String modelName) {
-    return '已切換到 $modelName';
-  }
 
   @override
   String get aiCustomBaseUrlHelper =>
@@ -16560,9 +15668,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get attachmentChooseFromGallery => '從相簿選擇';
-
-  @override
-  String get attachmentMaxReached => '已達到最大附件數量';
 
   @override
   String get attachmentDeleteConfirm => '確定刪除此附件？';
@@ -17232,9 +16337,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get accountMetaInfo => '帳戶資訊';
-
-  @override
-  String get accountBalanceTrend => '餘額趨勢';
 
   @override
   String get accountCategoryBreakdown => '分類統計';
@@ -18273,9 +17375,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get commonNoMatches => '無符合項目';
-
-  @override
   String attachmentCustomIcons(int count) {
     return '自訂圖示 ($count)';
   }
@@ -19072,16 +18171,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get savingsGoalSourceManual => '手動累計';
 
   @override
-  String get savingsGoalSourceManualHint => '用「存入 / 取出」自己維護進度。';
-
-  @override
   String get savingsGoalSourceAccount => '關聯帳戶';
 
   @override
   String get savingsGoalAccount => '儲蓄帳戶';
-
-  @override
-  String get savingsGoalAccountHint => '進度跟隨該帳戶餘額變化。';
 
   @override
   String get savingsGoalAccountMissing => '帳戶已不存在';
@@ -19109,12 +18202,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get savingsGoalSaved => '已存';
-
-  @override
-  String get savingsGoalTarget => '目標';
-
-  @override
-  String get savingsGoalRemaining => '還差';
 
   @override
   String get savingsGoalAchieved => '已達成';
@@ -19225,9 +18312,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get configImportOverwriteWarning => '匯入將覆蓋現有設定，建議先備份目前設定。';
-
-  @override
-  String get attachmentPreviewCloseSemantics => '關閉附件大圖預覽';
 
   @override
   String get appLockPinLengthTitle => 'PIN 長度';

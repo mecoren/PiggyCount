@@ -29,12 +29,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get aiSendConfirmOk => '전송';
 
   @override
-  String get noteSensitiveOff => '메모를 민감 정보로 표시';
-
-  @override
-  String get noteSensitiveOn => '메모가 민감 정보로 표시됨';
-
-  @override
   String get dbEncryptTitle => '데이터베이스 전체 암호화';
 
   @override
@@ -1043,11 +1037,6 @@ class AppLocalizationsKo extends AppLocalizations {
       '기타 인식되지 않은 열 (기본값 무시, 사용자 정의 필드로 매핑 가능)';
 
   @override
-  String importCustomFieldColumns(int count) {
-    return '사용자 정의 필드 열 $count개를 찾았습니다';
-  }
-
-  @override
   String get importCustomFieldColumnsTitle => '사용자 정의 필드 확인';
 
   @override
@@ -1492,333 +1481,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String categoryLoadFailed(String error) {
     return '불러오기 실패: $error';
   }
-
-  @override
-  String get iconPickerTitle => '아이콘 선택';
-
-  @override
-  String get iconCategoryTransport => '교통';
-
-  @override
-  String get iconCategoryShopping => '쇼핑';
-
-  @override
-  String get iconCategoryEntertainment => '오락';
-
-  @override
-  String get iconCategoryLife => '생활';
-
-  @override
-  String get iconCategoryHealth => '건강';
-
-  @override
-  String get iconCategoryEducation => '교육';
-
-  @override
-  String get iconCategoryWork => '업무';
-
-  @override
-  String get iconCategoryFinance => '금융';
-
-  @override
-  String get iconCategoryReward => '보상';
-
-  @override
-  String get iconCategoryOther => '기타';
-
-  @override
-  String get iconCategoryDining => '식사';
-
-  @override
-  String get iconLabelRestaurant => '식당';
-
-  @override
-  String get iconLabelLocalDining => '식사';
-
-  @override
-  String get iconLabelFastfood => '패스트푸드';
-
-  @override
-  String get iconLabelLocalCafe => '커피';
-
-  @override
-  String get iconLabelLocalBar => '술집';
-
-  @override
-  String get iconLabelCake => '케이크';
-
-  @override
-  String get iconLabelLocalPizza => '피자';
-
-  @override
-  String get iconLabelIcecream => '아이스크림';
-
-  @override
-  String get iconLabelDirectionsCar => '자동차';
-
-  @override
-  String get iconLabelDirectionsBus => '버스';
-
-  @override
-  String get iconLabelDirectionsSubway => '지하철';
-
-  @override
-  String get iconLabelLocalTaxi => '택시';
-
-  @override
-  String get iconLabelFlight => '비행기';
-
-  @override
-  String get iconLabelTrain => '기차';
-
-  @override
-  String get iconLabelDirectionsBike => '자전거';
-
-  @override
-  String get iconLabelDirectionsWalk => '도보';
-
-  @override
-  String get iconLabelLocalGasStation => '주유';
-
-  @override
-  String get iconLabelLocalParking => '주차';
-
-  @override
-  String get iconLabelShoppingCart => '장바구니';
-
-  @override
-  String get iconLabelShoppingBag => '쇼핑백';
-
-  @override
-  String get iconLabelStore => '상점';
-
-  @override
-  String get iconLabelLocalMall => '쇼핑몰';
-
-  @override
-  String get iconLabelLocalGroceryStore => '마트';
-
-  @override
-  String get iconLabelCheckroom => '의류';
-
-  @override
-  String get iconLabelWatch => '시계';
-
-  @override
-  String get iconLabelDiamond => '보석';
-
-  @override
-  String get iconLabelMovie => '영화';
-
-  @override
-  String get iconLabelMusicNote => '음악';
-
-  @override
-  String get iconLabelSportsEsports => '게임';
-
-  @override
-  String get iconLabelSportsSoccer => '축구';
-
-  @override
-  String get iconLabelSportsBasketball => '농구';
-
-  @override
-  String get iconLabelTheaterComedy => '오락';
-
-  @override
-  String get iconLabelCameraAlt => '사진';
-
-  @override
-  String get iconLabelPalette => '예술';
-
-  @override
-  String get iconLabelHome => '홈';
-
-  @override
-  String get iconLabelLocalLaundryService => '세탁';
-
-  @override
-  String get iconLabelCleaningServices => '청소';
-
-  @override
-  String get iconLabelPlumbing => '수리';
-
-  @override
-  String get iconLabelElectricalServices => '전기';
-
-  @override
-  String get iconLabelHandyman => '유지보수';
-
-  @override
-  String get iconLabelPets => '반려동물';
-
-  @override
-  String get iconLabelChildCare => '유아';
-
-  @override
-  String get iconLabelLocalHospital => '병원';
-
-  @override
-  String get iconLabelMedicalServices => '의료';
-
-  @override
-  String get iconLabelLocalPharmacy => '약국';
-
-  @override
-  String get iconLabelFitnessCenter => '헬스';
-
-  @override
-  String get iconLabelSpa => '미용';
-
-  @override
-  String get iconLabelPsychology => '심리';
-
-  @override
-  String get iconLabelFace => '스킨케어';
-
-  @override
-  String get iconLabelContentCut => '이발';
-
-  @override
-  String get iconLabelSchool => '학교';
-
-  @override
-  String get iconLabelLibraryBooks => '도서';
-
-  @override
-  String get iconLabelComputer => '컴퓨터';
-
-  @override
-  String get iconLabelPhone => '통신';
-
-  @override
-  String get iconLabelLanguage => '언어';
-
-  @override
-  String get iconLabelScience => '과학';
-
-  @override
-  String get iconLabelCalculate => '계산';
-
-  @override
-  String get iconLabelBrush => '그림';
-
-  @override
-  String get iconLabelBusiness => '비즈니스';
-
-  @override
-  String get iconLabelWork => '업무';
-
-  @override
-  String get iconLabelFlashOn => '공과';
-
-  @override
-  String get iconLabelWifi => '인터넷';
-
-  @override
-  String get iconLabelPhoneAndroid => '휴대폰';
-
-  @override
-  String get iconLabelSmokingRooms => '담배·술';
-
-  @override
-  String get iconLabelFavorite => '기부';
-
-  @override
-  String get iconLabelCategory => '기타';
-
-  @override
-  String get iconLabelSalary => '급여';
-
-  @override
-  String get iconLabelBusinessCenter => '비즈니스';
-
-  @override
-  String get iconLabelEngineering => '기술';
-
-  @override
-  String get iconLabelDesignServices => '디자인';
-
-  @override
-  String get iconLabelAgriculture => '농업';
-
-  @override
-  String get iconLabelConstruction => '건설';
-
-  @override
-  String get iconLabelLocalShipping => '물류';
-
-  @override
-  String get iconLabelRestaurantMenu => '요식업';
-
-  @override
-  String get iconLabelAccountBalance => '은행';
-
-  @override
-  String get iconLabelSavings => '저축';
-
-  @override
-  String get iconLabelTrendingUp => '투자';
-
-  @override
-  String get iconLabelPaid => '이자';
-
-  @override
-  String get iconLabelCurrencyExchange => '환율';
-
-  @override
-  String get iconLabelWallet => '지갑';
-
-  @override
-  String get iconLabelCreditCard => '신용카드';
-
-  @override
-  String get iconLabelAccountBalanceWallet => '잔액';
-
-  @override
-  String get iconLabelCardGiftcard => '세뱃돈';
-
-  @override
-  String get iconLabelRedeem => '보너스';
-
-  @override
-  String get iconLabelEmojiEvents => '보상';
-
-  @override
-  String get iconLabelStar => '평점';
-
-  @override
-  String get iconLabelGrade => '등급';
-
-  @override
-  String get iconLabelLoyalty => '포인트';
-
-  @override
-  String get iconLabelVolunteerActivism => '축의금';
-
-  @override
-  String get iconLabelCelebration => '축하';
-
-  @override
-  String get iconLabelReceiptLong => '경비';
-
-  @override
-  String get iconLabelPartTime => '알바';
-
-  @override
-  String get iconLabelUndo => '환불';
-
-  @override
-  String get iconLabelMoney => '현금';
-
-  @override
-  String get iconLabelApartment => '임대료';
-
-  @override
-  String get iconLabelHandshake => '제휴';
-
-  @override
-  String get iconLabelHelp => '미분류';
 
   @override
   String get tooltipSend => '보내기';
@@ -2810,12 +2472,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mineCheckUpdate => '업데이트 확인';
 
   @override
-  String get helpCenterOpenInBrowser => '브라우저에서 열기';
-
-  @override
-  String get helpCenterLoadFailed => '불러오기에 실패했습니다. 네트워크 상태를 확인해 주세요.';
-
-  @override
   String get helpCenterRetry => '다시 시도';
 
   @override
@@ -2912,15 +2568,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get categoryCustomIconCrop => '아이콘 자르기';
-
-  @override
-  String get categoryDangerousOperations => '위험한 작업';
-
-  @override
-  String get categoryDeleteTitle => '카테고리 삭제';
-
-  @override
-  String get categoryDeleteSubtitle => '삭제 후에는 복구할 수 없습니다';
 
   @override
   String get categorySaveError => '저장 실패';
@@ -3855,9 +3502,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get exportCsvHeaderAttachments => '첨부파일';
-
-  @override
-  String get exportCsvHeaderCustomFields => '사용자 정의 필드';
 
   @override
   String get exportShareText => 'PiggyCount 내보내기 파일';
@@ -4958,9 +4602,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cloudWebdavRemotePathLabel => '원격 경로';
 
   @override
-  String get cloudWebdavRemotePathHelperText => '데이터를 저장할 원격 디렉터리 경로';
-
-  @override
   String get accountsTitle => '자산 관리';
 
   @override
@@ -5695,65 +5336,6 @@ class AppLocalizationsKo extends AppLocalizations {
       'PiggyCount는 광고도, 구독료도 없는 완전한 오픈소스입니다. 모든 데이터는 사용자의 기기에만 저장되며 어떤 제3자 서버로도 업로드되지 않습니다.';
 
   @override
-  String get aboutPiggyAssets => 'PiggyAssets';
-
-  @override
-  String get aboutPiggyAssetsSubtitle => '전체 자산 포트폴리오를 시각화하세요';
-
-  @override
-  String get aboutPiggyAssetsIntro =>
-      'PiggyCount가 일상적인 현금 흐름에 집중한다면, PiggyAssets는 그 자매 제품으로 자산 포트폴리오 시각화에 집중합니다: 계좌별 순자산 추이, 부동산/투자/암호화폐 분류, 수익률, 보유 기간, 자산 배분 분석까지 확인할 수 있습니다.';
-
-  @override
-  String get aboutPiggyDNS => 'PiggyDNS';
-
-  @override
-  String get aboutPiggyDNSSubtitle => '간단하고 효율적인 DNS 관리 도구';
-
-  @override
-  String get aboutPiggyDNSIntro =>
-      'Cloudflare와 Aliyun에 도메인이 흩어져 있나요? PiggyDNS는 이를 한곳에 모아줍니다: 레코드 일괄 편집, A/AAAA 전환, 리졸루션 이전, 서브도메인 일괄 관리까지 — 더 이상 여러 제공업체 콘솔을 오갈 필요가 없습니다.';
-
-  @override
-  String get productPromoAndroidTitle => '베타 접근 요청';
-
-  @override
-  String get productPromoAndroidMessage =>
-      '이 앱은 현재 Google Play에서 비공개 테스트 중이며 초대를 통해서만 이용할 수 있습니다.\n\n신청 방법: Google 계정 이메일(필수)과 간단한 사용 목적(선택)을 적어 이메일을 보내주세요. 1~3일 내로 답변드리고 베타 화이트리스트에 추가해 드립니다.';
-
-  @override
-  String get productPromoOpenStore => '앱스토어에서 열기';
-
-  @override
-  String get productPromoTestFlight => 'TestFlight 베타';
-
-  @override
-  String get productPromoEmailLabel => '신청 이메일 (눌러서 복사)';
-
-  @override
-  String get productPromoCopiedToast => '이메일 주소가 클립보드에 복사되었습니다';
-
-  @override
-  String get productPromoMailUnavailable =>
-      '메일 앱을 찾을 수 없습니다. 주소가 복사되었으니 아무 메일 앱에나 붙여넣어 보내주세요.';
-
-  @override
-  String get productPromoEmailButton => '이메일 보내기';
-
-  @override
-  String get productPromoWebsiteButton => '웹사이트 방문';
-
-  @override
-  String productPromoEmailSubject(String productName) {
-    return '베타 접근 요청 - $productName';
-  }
-
-  @override
-  String productPromoEmailBody(String productName) {
-    return '안녕하세요,\n\nGoogle Play의 $productName 비공개 베타에 참여하고 싶습니다. 제 Google 계정 이메일은 다음과 같습니다:\n\n(Gmail / Google 계정 이메일을 입력해 주세요)\n\n감사합니다!';
-  }
-
-  @override
   String get logCenterTitle => '로그 센터';
 
   @override
@@ -6331,9 +5913,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get aiPromptEditTitle => '프롬프트 편집기';
 
   @override
-  String get aiPromptEditSubtitle => 'AI 영수증 인식 프롬프트를 사용자 지정합니다';
-
-  @override
   String get aiPromptAdvancedSettings => '고급 설정';
 
   @override
@@ -6409,21 +5988,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get aiPromptVarAccounts => '사용자의 계정 목록 (비어 있을 수 있음)';
 
   @override
-  String get aiModelTitle => '텍스트 추론 모델';
-
-  @override
   String get aiVisionModelTitle => '비전 모델';
-
-  @override
-  String get aiModelFast => '빠름';
-
-  @override
-  String get aiModelAccurate => '정확함';
-
-  @override
-  String aiModelSwitched(String modelName) {
-    return '$modelName(으)로 전환되었습니다';
-  }
 
   @override
   String get aiCustomBaseUrlHelper =>
@@ -6977,9 +6542,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get attachmentChooseFromGallery => '갤러리에서 선택';
-
-  @override
-  String get attachmentMaxReached => '첨부 가능한 최대 개수에 도달했습니다';
 
   @override
   String get attachmentDeleteConfirm => '이 첨부파일을 삭제하시겠습니까?';
@@ -7663,9 +7225,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get accountMetaInfo => '계정 정보';
-
-  @override
-  String get accountBalanceTrend => '잔액 추이';
 
   @override
   String get accountCategoryBreakdown => '카테고리별 분석';
@@ -8718,9 +8277,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get commonNoMatches => '일치하는 항목 없음';
-
-  @override
   String attachmentCustomIcons(int count) {
     return '사용자 지정 아이콘 ($count)';
   }
@@ -9526,16 +9082,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get savingsGoalSourceManual => '수동 누적';
 
   @override
-  String get savingsGoalSourceManualHint => '입금 / 출금으로 직접 관리합니다.';
-
-  @override
   String get savingsGoalSourceAccount => '연결 계정';
 
   @override
   String get savingsGoalAccount => '저축 계정';
-
-  @override
-  String get savingsGoalAccountHint => '진행률이 해당 계정 잔액을 따릅니다.';
 
   @override
   String get savingsGoalAccountMissing => '계정을 찾을 수 없음';
@@ -9563,12 +9113,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get savingsGoalSaved => '저축';
-
-  @override
-  String get savingsGoalTarget => '목표';
-
-  @override
-  String get savingsGoalRemaining => '남은 금액';
 
   @override
   String get savingsGoalAchieved => '달성';
@@ -9680,9 +9224,6 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get configImportOverwriteWarning =>
       '가져오면 기존 설정이 덮어씌워집니다. 먼저 현재 설정을 백업하세요.';
-
-  @override
-  String get attachmentPreviewCloseSemantics => '첨부 이미지 미리보기 닫기';
 
   @override
   String get appLockPinLengthTitle => 'PIN 자릿수';

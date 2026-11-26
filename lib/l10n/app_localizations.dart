@@ -137,18 +137,6 @@ abstract class AppLocalizations {
   /// **'Send'**
   String get aiSendConfirmOk;
 
-  /// No description provided for @noteSensitiveOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark note as sensitive'**
-  String get noteSensitiveOff;
-
-  /// No description provided for @noteSensitiveOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Note marked as sensitive'**
-  String get noteSensitiveOn;
-
   /// No description provided for @dbEncryptTitle.
   ///
   /// In en, this message translates to:
@@ -1926,12 +1914,6 @@ abstract class AppLocalizations {
   /// **'Other unrecognized columns (ignored by default; can map to custom fields)'**
   String get importCustomFieldExtraColumns;
 
-  /// No description provided for @importCustomFieldColumns.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} custom field column(s) detected'**
-  String importCustomFieldColumns(int count);
-
   /// No description provided for @importCustomFieldColumnsTitle.
   ///
   /// In en, this message translates to:
@@ -2687,660 +2669,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Load failed: {error}'**
   String categoryLoadFailed(String error);
-
-  /// No description provided for @iconPickerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Select Icon'**
-  String get iconPickerTitle;
-
-  /// No description provided for @iconCategoryTransport.
-  ///
-  /// In en, this message translates to:
-  /// **'Transport'**
-  String get iconCategoryTransport;
-
-  /// No description provided for @iconCategoryShopping.
-  ///
-  /// In en, this message translates to:
-  /// **'Shopping'**
-  String get iconCategoryShopping;
-
-  /// No description provided for @iconCategoryEntertainment.
-  ///
-  /// In en, this message translates to:
-  /// **'Entertainment'**
-  String get iconCategoryEntertainment;
-
-  /// No description provided for @iconCategoryLife.
-  ///
-  /// In en, this message translates to:
-  /// **'Life'**
-  String get iconCategoryLife;
-
-  /// No description provided for @iconCategoryHealth.
-  ///
-  /// In en, this message translates to:
-  /// **'Health'**
-  String get iconCategoryHealth;
-
-  /// No description provided for @iconCategoryEducation.
-  ///
-  /// In en, this message translates to:
-  /// **'Education'**
-  String get iconCategoryEducation;
-
-  /// No description provided for @iconCategoryWork.
-  ///
-  /// In en, this message translates to:
-  /// **'Work'**
-  String get iconCategoryWork;
-
-  /// No description provided for @iconCategoryFinance.
-  ///
-  /// In en, this message translates to:
-  /// **'Finance'**
-  String get iconCategoryFinance;
-
-  /// No description provided for @iconCategoryReward.
-  ///
-  /// In en, this message translates to:
-  /// **'Reward'**
-  String get iconCategoryReward;
-
-  /// No description provided for @iconCategoryOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get iconCategoryOther;
-
-  /// No description provided for @iconCategoryDining.
-  ///
-  /// In en, this message translates to:
-  /// **'Dining'**
-  String get iconCategoryDining;
-
-  /// No description provided for @iconLabelRestaurant.
-  ///
-  /// In en, this message translates to:
-  /// **'Restaurant'**
-  String get iconLabelRestaurant;
-
-  /// No description provided for @iconLabelLocalDining.
-  ///
-  /// In en, this message translates to:
-  /// **'Meals'**
-  String get iconLabelLocalDining;
-
-  /// No description provided for @iconLabelFastfood.
-  ///
-  /// In en, this message translates to:
-  /// **'Fast food'**
-  String get iconLabelFastfood;
-
-  /// No description provided for @iconLabelLocalCafe.
-  ///
-  /// In en, this message translates to:
-  /// **'Coffee'**
-  String get iconLabelLocalCafe;
-
-  /// No description provided for @iconLabelLocalBar.
-  ///
-  /// In en, this message translates to:
-  /// **'Bar'**
-  String get iconLabelLocalBar;
-
-  /// No description provided for @iconLabelCake.
-  ///
-  /// In en, this message translates to:
-  /// **'Cake'**
-  String get iconLabelCake;
-
-  /// No description provided for @iconLabelLocalPizza.
-  ///
-  /// In en, this message translates to:
-  /// **'Pizza'**
-  String get iconLabelLocalPizza;
-
-  /// No description provided for @iconLabelIcecream.
-  ///
-  /// In en, this message translates to:
-  /// **'Ice cream'**
-  String get iconLabelIcecream;
-
-  /// No description provided for @iconLabelDirectionsCar.
-  ///
-  /// In en, this message translates to:
-  /// **'Car'**
-  String get iconLabelDirectionsCar;
-
-  /// No description provided for @iconLabelDirectionsBus.
-  ///
-  /// In en, this message translates to:
-  /// **'Bus'**
-  String get iconLabelDirectionsBus;
-
-  /// No description provided for @iconLabelDirectionsSubway.
-  ///
-  /// In en, this message translates to:
-  /// **'Subway'**
-  String get iconLabelDirectionsSubway;
-
-  /// No description provided for @iconLabelLocalTaxi.
-  ///
-  /// In en, this message translates to:
-  /// **'Taxi'**
-  String get iconLabelLocalTaxi;
-
-  /// No description provided for @iconLabelFlight.
-  ///
-  /// In en, this message translates to:
-  /// **'Flight'**
-  String get iconLabelFlight;
-
-  /// No description provided for @iconLabelTrain.
-  ///
-  /// In en, this message translates to:
-  /// **'Train'**
-  String get iconLabelTrain;
-
-  /// No description provided for @iconLabelDirectionsBike.
-  ///
-  /// In en, this message translates to:
-  /// **'Bicycle'**
-  String get iconLabelDirectionsBike;
-
-  /// No description provided for @iconLabelDirectionsWalk.
-  ///
-  /// In en, this message translates to:
-  /// **'Walk'**
-  String get iconLabelDirectionsWalk;
-
-  /// No description provided for @iconLabelLocalGasStation.
-  ///
-  /// In en, this message translates to:
-  /// **'Fuel'**
-  String get iconLabelLocalGasStation;
-
-  /// No description provided for @iconLabelLocalParking.
-  ///
-  /// In en, this message translates to:
-  /// **'Parking'**
-  String get iconLabelLocalParking;
-
-  /// No description provided for @iconLabelShoppingCart.
-  ///
-  /// In en, this message translates to:
-  /// **'Cart'**
-  String get iconLabelShoppingCart;
-
-  /// No description provided for @iconLabelShoppingBag.
-  ///
-  /// In en, this message translates to:
-  /// **'Shopping bag'**
-  String get iconLabelShoppingBag;
-
-  /// No description provided for @iconLabelStore.
-  ///
-  /// In en, this message translates to:
-  /// **'Store'**
-  String get iconLabelStore;
-
-  /// No description provided for @iconLabelLocalMall.
-  ///
-  /// In en, this message translates to:
-  /// **'Mall'**
-  String get iconLabelLocalMall;
-
-  /// No description provided for @iconLabelLocalGroceryStore.
-  ///
-  /// In en, this message translates to:
-  /// **'Supermarket'**
-  String get iconLabelLocalGroceryStore;
-
-  /// No description provided for @iconLabelCheckroom.
-  ///
-  /// In en, this message translates to:
-  /// **'Clothing'**
-  String get iconLabelCheckroom;
-
-  /// No description provided for @iconLabelWatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch'**
-  String get iconLabelWatch;
-
-  /// No description provided for @iconLabelDiamond.
-  ///
-  /// In en, this message translates to:
-  /// **'Jewelry'**
-  String get iconLabelDiamond;
-
-  /// No description provided for @iconLabelMovie.
-  ///
-  /// In en, this message translates to:
-  /// **'Movie'**
-  String get iconLabelMovie;
-
-  /// No description provided for @iconLabelMusicNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Music'**
-  String get iconLabelMusicNote;
-
-  /// No description provided for @iconLabelSportsEsports.
-  ///
-  /// In en, this message translates to:
-  /// **'Games'**
-  String get iconLabelSportsEsports;
-
-  /// No description provided for @iconLabelSportsSoccer.
-  ///
-  /// In en, this message translates to:
-  /// **'Soccer'**
-  String get iconLabelSportsSoccer;
-
-  /// No description provided for @iconLabelSportsBasketball.
-  ///
-  /// In en, this message translates to:
-  /// **'Basketball'**
-  String get iconLabelSportsBasketball;
-
-  /// No description provided for @iconLabelTheaterComedy.
-  ///
-  /// In en, this message translates to:
-  /// **'Fun'**
-  String get iconLabelTheaterComedy;
-
-  /// No description provided for @iconLabelCameraAlt.
-  ///
-  /// In en, this message translates to:
-  /// **'Photo'**
-  String get iconLabelCameraAlt;
-
-  /// No description provided for @iconLabelPalette.
-  ///
-  /// In en, this message translates to:
-  /// **'Art'**
-  String get iconLabelPalette;
-
-  /// No description provided for @iconLabelHome.
-  ///
-  /// In en, this message translates to:
-  /// **'Home'**
-  String get iconLabelHome;
-
-  /// No description provided for @iconLabelLocalLaundryService.
-  ///
-  /// In en, this message translates to:
-  /// **'Laundry'**
-  String get iconLabelLocalLaundryService;
-
-  /// No description provided for @iconLabelCleaningServices.
-  ///
-  /// In en, this message translates to:
-  /// **'Cleaning'**
-  String get iconLabelCleaningServices;
-
-  /// No description provided for @iconLabelPlumbing.
-  ///
-  /// In en, this message translates to:
-  /// **'Repair'**
-  String get iconLabelPlumbing;
-
-  /// No description provided for @iconLabelElectricalServices.
-  ///
-  /// In en, this message translates to:
-  /// **'Electrician'**
-  String get iconLabelElectricalServices;
-
-  /// No description provided for @iconLabelHandyman.
-  ///
-  /// In en, this message translates to:
-  /// **'Maintenance'**
-  String get iconLabelHandyman;
-
-  /// No description provided for @iconLabelPets.
-  ///
-  /// In en, this message translates to:
-  /// **'Pets'**
-  String get iconLabelPets;
-
-  /// No description provided for @iconLabelChildCare.
-  ///
-  /// In en, this message translates to:
-  /// **'Baby'**
-  String get iconLabelChildCare;
-
-  /// No description provided for @iconLabelLocalHospital.
-  ///
-  /// In en, this message translates to:
-  /// **'Hospital'**
-  String get iconLabelLocalHospital;
-
-  /// No description provided for @iconLabelMedicalServices.
-  ///
-  /// In en, this message translates to:
-  /// **'Medical'**
-  String get iconLabelMedicalServices;
-
-  /// No description provided for @iconLabelLocalPharmacy.
-  ///
-  /// In en, this message translates to:
-  /// **'Pharmacy'**
-  String get iconLabelLocalPharmacy;
-
-  /// No description provided for @iconLabelFitnessCenter.
-  ///
-  /// In en, this message translates to:
-  /// **'Gym'**
-  String get iconLabelFitnessCenter;
-
-  /// No description provided for @iconLabelSpa.
-  ///
-  /// In en, this message translates to:
-  /// **'Beauty'**
-  String get iconLabelSpa;
-
-  /// No description provided for @iconLabelPsychology.
-  ///
-  /// In en, this message translates to:
-  /// **'Therapy'**
-  String get iconLabelPsychology;
-
-  /// No description provided for @iconLabelFace.
-  ///
-  /// In en, this message translates to:
-  /// **'Skincare'**
-  String get iconLabelFace;
-
-  /// No description provided for @iconLabelContentCut.
-  ///
-  /// In en, this message translates to:
-  /// **'Haircut'**
-  String get iconLabelContentCut;
-
-  /// No description provided for @iconLabelSchool.
-  ///
-  /// In en, this message translates to:
-  /// **'School'**
-  String get iconLabelSchool;
-
-  /// No description provided for @iconLabelLibraryBooks.
-  ///
-  /// In en, this message translates to:
-  /// **'Books'**
-  String get iconLabelLibraryBooks;
-
-  /// No description provided for @iconLabelComputer.
-  ///
-  /// In en, this message translates to:
-  /// **'Computer'**
-  String get iconLabelComputer;
-
-  /// No description provided for @iconLabelPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'Contact'**
-  String get iconLabelPhone;
-
-  /// No description provided for @iconLabelLanguage.
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get iconLabelLanguage;
-
-  /// No description provided for @iconLabelScience.
-  ///
-  /// In en, this message translates to:
-  /// **'Science'**
-  String get iconLabelScience;
-
-  /// No description provided for @iconLabelCalculate.
-  ///
-  /// In en, this message translates to:
-  /// **'Calculate'**
-  String get iconLabelCalculate;
-
-  /// No description provided for @iconLabelBrush.
-  ///
-  /// In en, this message translates to:
-  /// **'Drawing'**
-  String get iconLabelBrush;
-
-  /// No description provided for @iconLabelBusiness.
-  ///
-  /// In en, this message translates to:
-  /// **'Business'**
-  String get iconLabelBusiness;
-
-  /// No description provided for @iconLabelWork.
-  ///
-  /// In en, this message translates to:
-  /// **'Work'**
-  String get iconLabelWork;
-
-  /// No description provided for @iconLabelFlashOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Utilities'**
-  String get iconLabelFlashOn;
-
-  /// No description provided for @iconLabelWifi.
-  ///
-  /// In en, this message translates to:
-  /// **'Wi-Fi'**
-  String get iconLabelWifi;
-
-  /// No description provided for @iconLabelPhoneAndroid.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone'**
-  String get iconLabelPhoneAndroid;
-
-  /// No description provided for @iconLabelSmokingRooms.
-  ///
-  /// In en, this message translates to:
-  /// **'Tobacco & alcohol'**
-  String get iconLabelSmokingRooms;
-
-  /// No description provided for @iconLabelFavorite.
-  ///
-  /// In en, this message translates to:
-  /// **'Donate'**
-  String get iconLabelFavorite;
-
-  /// No description provided for @iconLabelCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get iconLabelCategory;
-
-  /// No description provided for @iconLabelSalary.
-  ///
-  /// In en, this message translates to:
-  /// **'Salary'**
-  String get iconLabelSalary;
-
-  /// No description provided for @iconLabelBusinessCenter.
-  ///
-  /// In en, this message translates to:
-  /// **'Business'**
-  String get iconLabelBusinessCenter;
-
-  /// No description provided for @iconLabelEngineering.
-  ///
-  /// In en, this message translates to:
-  /// **'Engineering'**
-  String get iconLabelEngineering;
-
-  /// No description provided for @iconLabelDesignServices.
-  ///
-  /// In en, this message translates to:
-  /// **'Design'**
-  String get iconLabelDesignServices;
-
-  /// No description provided for @iconLabelAgriculture.
-  ///
-  /// In en, this message translates to:
-  /// **'Farming'**
-  String get iconLabelAgriculture;
-
-  /// No description provided for @iconLabelConstruction.
-  ///
-  /// In en, this message translates to:
-  /// **'Construction'**
-  String get iconLabelConstruction;
-
-  /// No description provided for @iconLabelLocalShipping.
-  ///
-  /// In en, this message translates to:
-  /// **'Logistics'**
-  String get iconLabelLocalShipping;
-
-  /// No description provided for @iconLabelRestaurantMenu.
-  ///
-  /// In en, this message translates to:
-  /// **'Dining'**
-  String get iconLabelRestaurantMenu;
-
-  /// No description provided for @iconLabelAccountBalance.
-  ///
-  /// In en, this message translates to:
-  /// **'Bank'**
-  String get iconLabelAccountBalance;
-
-  /// No description provided for @iconLabelSavings.
-  ///
-  /// In en, this message translates to:
-  /// **'Savings'**
-  String get iconLabelSavings;
-
-  /// No description provided for @iconLabelTrendingUp.
-  ///
-  /// In en, this message translates to:
-  /// **'Investment'**
-  String get iconLabelTrendingUp;
-
-  /// No description provided for @iconLabelPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Interest'**
-  String get iconLabelPaid;
-
-  /// No description provided for @iconLabelCurrencyExchange.
-  ///
-  /// In en, this message translates to:
-  /// **'Exchange rate'**
-  String get iconLabelCurrencyExchange;
-
-  /// No description provided for @iconLabelWallet.
-  ///
-  /// In en, this message translates to:
-  /// **'Wallet'**
-  String get iconLabelWallet;
-
-  /// No description provided for @iconLabelCreditCard.
-  ///
-  /// In en, this message translates to:
-  /// **'Credit card'**
-  String get iconLabelCreditCard;
-
-  /// No description provided for @iconLabelAccountBalanceWallet.
-  ///
-  /// In en, this message translates to:
-  /// **'Balance'**
-  String get iconLabelAccountBalanceWallet;
-
-  /// No description provided for @iconLabelCardGiftcard.
-  ///
-  /// In en, this message translates to:
-  /// **'Red packet'**
-  String get iconLabelCardGiftcard;
-
-  /// No description provided for @iconLabelRedeem.
-  ///
-  /// In en, this message translates to:
-  /// **'Bonus'**
-  String get iconLabelRedeem;
-
-  /// No description provided for @iconLabelEmojiEvents.
-  ///
-  /// In en, this message translates to:
-  /// **'Reward'**
-  String get iconLabelEmojiEvents;
-
-  /// No description provided for @iconLabelStar.
-  ///
-  /// In en, this message translates to:
-  /// **'Rating'**
-  String get iconLabelStar;
-
-  /// No description provided for @iconLabelGrade.
-  ///
-  /// In en, this message translates to:
-  /// **'Level'**
-  String get iconLabelGrade;
-
-  /// No description provided for @iconLabelLoyalty.
-  ///
-  /// In en, this message translates to:
-  /// **'Points'**
-  String get iconLabelLoyalty;
-
-  /// No description provided for @iconLabelVolunteerActivism.
-  ///
-  /// In en, this message translates to:
-  /// **'Gift money'**
-  String get iconLabelVolunteerActivism;
-
-  /// No description provided for @iconLabelCelebration.
-  ///
-  /// In en, this message translates to:
-  /// **'Celebration'**
-  String get iconLabelCelebration;
-
-  /// No description provided for @iconLabelReceiptLong.
-  ///
-  /// In en, this message translates to:
-  /// **'Reimbursement'**
-  String get iconLabelReceiptLong;
-
-  /// No description provided for @iconLabelPartTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Part-time'**
-  String get iconLabelPartTime;
-
-  /// No description provided for @iconLabelUndo.
-  ///
-  /// In en, this message translates to:
-  /// **'Refund'**
-  String get iconLabelUndo;
-
-  /// No description provided for @iconLabelMoney.
-  ///
-  /// In en, this message translates to:
-  /// **'Cash'**
-  String get iconLabelMoney;
-
-  /// No description provided for @iconLabelApartment.
-  ///
-  /// In en, this message translates to:
-  /// **'Rent'**
-  String get iconLabelApartment;
-
-  /// No description provided for @iconLabelHandshake.
-  ///
-  /// In en, this message translates to:
-  /// **'Partnership'**
-  String get iconLabelHandshake;
-
-  /// No description provided for @iconLabelHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Uncategorized'**
-  String get iconLabelHelp;
 
   /// No description provided for @tooltipSend.
   ///
@@ -5168,18 +4496,6 @@ abstract class AppLocalizations {
   /// **'Check Update'**
   String get mineCheckUpdate;
 
-  /// No description provided for @helpCenterOpenInBrowser.
-  ///
-  /// In en, this message translates to:
-  /// **'Open in browser'**
-  String get helpCenterOpenInBrowser;
-
-  /// No description provided for @helpCenterLoadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load. Please check your network.'**
-  String get helpCenterLoadFailed;
-
   /// No description provided for @helpCenterRetry.
   ///
   /// In en, this message translates to:
@@ -5371,24 +4687,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Crop Icon'**
   String get categoryCustomIconCrop;
-
-  /// No description provided for @categoryDangerousOperations.
-  ///
-  /// In en, this message translates to:
-  /// **'Dangerous Operations'**
-  String get categoryDangerousOperations;
-
-  /// No description provided for @categoryDeleteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete Category'**
-  String get categoryDeleteTitle;
-
-  /// No description provided for @categoryDeleteSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cannot be recovered after deletion'**
-  String get categoryDeleteSubtitle;
 
   /// No description provided for @categorySaveError.
   ///
@@ -7113,12 +6411,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Attachments'**
   String get exportCsvHeaderAttachments;
-
-  /// No description provided for @exportCsvHeaderCustomFields.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom Fields'**
-  String get exportCsvHeaderCustomFields;
 
   /// No description provided for @exportShareText.
   ///
@@ -9173,12 +8465,6 @@ abstract class AppLocalizations {
   /// **'Remote Path'**
   String get cloudWebdavRemotePathLabel;
 
-  /// No description provided for @cloudWebdavRemotePathHelperText.
-  ///
-  /// In en, this message translates to:
-  /// **'Remote directory path for data storage'**
-  String get cloudWebdavRemotePathHelperText;
-
   /// No description provided for @accountsTitle.
   ///
   /// In en, this message translates to:
@@ -10517,108 +9803,6 @@ abstract class AppLocalizations {
   /// **'PiggyCount is ad-free, subscription-free, and fully open source. All your data stays on your device and is never uploaded to any third-party server.'**
   String get aboutDeveloperStory;
 
-  /// No description provided for @aboutPiggyAssets.
-  ///
-  /// In en, this message translates to:
-  /// **'PiggyAssets'**
-  String get aboutPiggyAssets;
-
-  /// No description provided for @aboutPiggyAssetsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Visualize your full asset portfolio'**
-  String get aboutPiggyAssetsSubtitle;
-
-  /// No description provided for @aboutPiggyAssetsIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'PiggyCount focuses on daily cash flow; PiggyAssets is its sibling product, focused on asset portfolio visualization: net worth trends across accounts, property / investment / crypto classification, returns, holding period, and allocation breakdown.'**
-  String get aboutPiggyAssetsIntro;
-
-  /// No description provided for @aboutPiggyDNS.
-  ///
-  /// In en, this message translates to:
-  /// **'PiggyDNS'**
-  String get aboutPiggyDNS;
-
-  /// No description provided for @aboutPiggyDNSSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Simple and efficient DNS management tool'**
-  String get aboutPiggyDNSSubtitle;
-
-  /// No description provided for @aboutPiggyDNSIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Got domains across Cloudflare and Aliyun? PiggyDNS unifies them in one place: batch edit records, A/AAAA toggles, resolution migration, subdomain bulk management — no more switching between provider consoles.'**
-  String get aboutPiggyDNSIntro;
-
-  /// No description provided for @productPromoAndroidTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Request Beta Access'**
-  String get productPromoAndroidTitle;
-
-  /// No description provided for @productPromoAndroidMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'This app is still in closed testing on Google Play — invitation only.\n\nHow to apply: email us with your Google account address (required) and a brief use case (optional). We\'ll reply within 1-3 days and add you to the beta whitelist.'**
-  String get productPromoAndroidMessage;
-
-  /// No description provided for @productPromoOpenStore.
-  ///
-  /// In en, this message translates to:
-  /// **'Open in App Store'**
-  String get productPromoOpenStore;
-
-  /// No description provided for @productPromoTestFlight.
-  ///
-  /// In en, this message translates to:
-  /// **'TestFlight beta'**
-  String get productPromoTestFlight;
-
-  /// No description provided for @productPromoEmailLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Application Email (tap to copy)'**
-  String get productPromoEmailLabel;
-
-  /// No description provided for @productPromoCopiedToast.
-  ///
-  /// In en, this message translates to:
-  /// **'Email copied to clipboard'**
-  String get productPromoCopiedToast;
-
-  /// No description provided for @productPromoMailUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'No email app detected. The address has been copied — paste it into any mail app to send.'**
-  String get productPromoMailUnavailable;
-
-  /// No description provided for @productPromoEmailButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Send Email'**
-  String get productPromoEmailButton;
-
-  /// No description provided for @productPromoWebsiteButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Visit Website'**
-  String get productPromoWebsiteButton;
-
-  /// No description provided for @productPromoEmailSubject.
-  ///
-  /// In en, this message translates to:
-  /// **'Beta access request - {productName}'**
-  String productPromoEmailSubject(String productName);
-
-  /// No description provided for @productPromoEmailBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Hi,\n\nI\'d like to join the closed beta for {productName} on Google Play. My Google account email is:\n\n(please fill in your Gmail / Google account email)\n\nThanks!'**
-  String productPromoEmailBody(String productName);
-
   /// No description provided for @logCenterTitle.
   ///
   /// In en, this message translates to:
@@ -11699,12 +10883,6 @@ abstract class AppLocalizations {
   /// **'Prompt Editor'**
   String get aiPromptEditTitle;
 
-  /// No description provided for @aiPromptEditSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Customize AI bill recognition prompt'**
-  String get aiPromptEditSubtitle;
-
   /// No description provided for @aiPromptAdvancedSettings.
   ///
   /// In en, this message translates to:
@@ -11849,35 +11027,11 @@ abstract class AppLocalizations {
   /// **'User\'s account list (may be empty)'**
   String get aiPromptVarAccounts;
 
-  /// No description provided for @aiModelTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Text Reasoning Model'**
-  String get aiModelTitle;
-
   /// No description provided for @aiVisionModelTitle.
   ///
   /// In en, this message translates to:
   /// **'Vision Model'**
   String get aiVisionModelTitle;
-
-  /// No description provided for @aiModelFast.
-  ///
-  /// In en, this message translates to:
-  /// **'Faster'**
-  String get aiModelFast;
-
-  /// No description provided for @aiModelAccurate.
-  ///
-  /// In en, this message translates to:
-  /// **'Accurate'**
-  String get aiModelAccurate;
-
-  /// No description provided for @aiModelSwitched.
-  ///
-  /// In en, this message translates to:
-  /// **'Switched to {modelName}'**
-  String aiModelSwitched(String modelName);
 
   /// No description provided for @aiCustomBaseUrlHelper.
   ///
@@ -12917,12 +12071,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose from Gallery'**
   String get attachmentChooseFromGallery;
-
-  /// No description provided for @attachmentMaxReached.
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum attachments reached'**
-  String get attachmentMaxReached;
 
   /// No description provided for @attachmentDeleteConfirm.
   ///
@@ -14179,12 +13327,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account Info'**
   String get accountMetaInfo;
-
-  /// No description provided for @accountBalanceTrend.
-  ///
-  /// In en, this message translates to:
-  /// **'Balance Trend'**
-  String get accountBalanceTrend;
 
   /// No description provided for @accountCategoryBreakdown.
   ///
@@ -16118,12 +15260,6 @@ abstract class AppLocalizations {
   /// **'Failed to load: {error}'**
   String commonLoadFailed(String error);
 
-  /// No description provided for @commonNoMatches.
-  ///
-  /// In en, this message translates to:
-  /// **'No matches'**
-  String get commonNoMatches;
-
   /// No description provided for @attachmentCustomIcons.
   ///
   /// In en, this message translates to:
@@ -17540,12 +16676,6 @@ abstract class AppLocalizations {
   /// **'Manual'**
   String get savingsGoalSourceManual;
 
-  /// No description provided for @savingsGoalSourceManualHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Track it yourself with deposit / withdraw.'**
-  String get savingsGoalSourceManualHint;
-
   /// No description provided for @savingsGoalSourceAccount.
   ///
   /// In en, this message translates to:
@@ -17557,12 +16687,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Savings account'**
   String get savingsGoalAccount;
-
-  /// No description provided for @savingsGoalAccountHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Progress follows this account\'s balance.'**
-  String get savingsGoalAccountHint;
 
   /// No description provided for @savingsGoalAccountMissing.
   ///
@@ -17617,18 +16741,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved'**
   String get savingsGoalSaved;
-
-  /// No description provided for @savingsGoalTarget.
-  ///
-  /// In en, this message translates to:
-  /// **'Target'**
-  String get savingsGoalTarget;
-
-  /// No description provided for @savingsGoalRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'Remaining'**
-  String get savingsGoalRemaining;
 
   /// No description provided for @savingsGoalAchieved.
   ///
@@ -17821,12 +16933,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Importing will overwrite your current settings. Back them up first.'**
   String get configImportOverwriteWarning;
-
-  /// No description provided for @attachmentPreviewCloseSemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'Close attachment preview'**
-  String get attachmentPreviewCloseSemantics;
 
   /// No description provided for @appLockPinLengthTitle.
   ///

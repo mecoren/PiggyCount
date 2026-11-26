@@ -29,12 +29,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiSendConfirmOk => 'Send';
 
   @override
-  String get noteSensitiveOff => 'Mark note as sensitive';
-
-  @override
-  String get noteSensitiveOn => 'Note marked as sensitive';
-
-  @override
   String get dbEncryptTitle => 'Encrypt the whole database';
 
   @override
@@ -1059,11 +1053,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Other unrecognized columns (ignored by default; can map to custom fields)';
 
   @override
-  String importCustomFieldColumns(int count) {
-    return '$count custom field column(s) detected';
-  }
-
-  @override
   String get importCustomFieldColumnsTitle => 'Confirm custom fields';
 
   @override
@@ -1517,333 +1506,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String categoryLoadFailed(String error) {
     return 'Load failed: $error';
   }
-
-  @override
-  String get iconPickerTitle => 'Select Icon';
-
-  @override
-  String get iconCategoryTransport => 'Transport';
-
-  @override
-  String get iconCategoryShopping => 'Shopping';
-
-  @override
-  String get iconCategoryEntertainment => 'Entertainment';
-
-  @override
-  String get iconCategoryLife => 'Life';
-
-  @override
-  String get iconCategoryHealth => 'Health';
-
-  @override
-  String get iconCategoryEducation => 'Education';
-
-  @override
-  String get iconCategoryWork => 'Work';
-
-  @override
-  String get iconCategoryFinance => 'Finance';
-
-  @override
-  String get iconCategoryReward => 'Reward';
-
-  @override
-  String get iconCategoryOther => 'Other';
-
-  @override
-  String get iconCategoryDining => 'Dining';
-
-  @override
-  String get iconLabelRestaurant => 'Restaurant';
-
-  @override
-  String get iconLabelLocalDining => 'Meals';
-
-  @override
-  String get iconLabelFastfood => 'Fast food';
-
-  @override
-  String get iconLabelLocalCafe => 'Coffee';
-
-  @override
-  String get iconLabelLocalBar => 'Bar';
-
-  @override
-  String get iconLabelCake => 'Cake';
-
-  @override
-  String get iconLabelLocalPizza => 'Pizza';
-
-  @override
-  String get iconLabelIcecream => 'Ice cream';
-
-  @override
-  String get iconLabelDirectionsCar => 'Car';
-
-  @override
-  String get iconLabelDirectionsBus => 'Bus';
-
-  @override
-  String get iconLabelDirectionsSubway => 'Subway';
-
-  @override
-  String get iconLabelLocalTaxi => 'Taxi';
-
-  @override
-  String get iconLabelFlight => 'Flight';
-
-  @override
-  String get iconLabelTrain => 'Train';
-
-  @override
-  String get iconLabelDirectionsBike => 'Bicycle';
-
-  @override
-  String get iconLabelDirectionsWalk => 'Walk';
-
-  @override
-  String get iconLabelLocalGasStation => 'Fuel';
-
-  @override
-  String get iconLabelLocalParking => 'Parking';
-
-  @override
-  String get iconLabelShoppingCart => 'Cart';
-
-  @override
-  String get iconLabelShoppingBag => 'Shopping bag';
-
-  @override
-  String get iconLabelStore => 'Store';
-
-  @override
-  String get iconLabelLocalMall => 'Mall';
-
-  @override
-  String get iconLabelLocalGroceryStore => 'Supermarket';
-
-  @override
-  String get iconLabelCheckroom => 'Clothing';
-
-  @override
-  String get iconLabelWatch => 'Watch';
-
-  @override
-  String get iconLabelDiamond => 'Jewelry';
-
-  @override
-  String get iconLabelMovie => 'Movie';
-
-  @override
-  String get iconLabelMusicNote => 'Music';
-
-  @override
-  String get iconLabelSportsEsports => 'Games';
-
-  @override
-  String get iconLabelSportsSoccer => 'Soccer';
-
-  @override
-  String get iconLabelSportsBasketball => 'Basketball';
-
-  @override
-  String get iconLabelTheaterComedy => 'Fun';
-
-  @override
-  String get iconLabelCameraAlt => 'Photo';
-
-  @override
-  String get iconLabelPalette => 'Art';
-
-  @override
-  String get iconLabelHome => 'Home';
-
-  @override
-  String get iconLabelLocalLaundryService => 'Laundry';
-
-  @override
-  String get iconLabelCleaningServices => 'Cleaning';
-
-  @override
-  String get iconLabelPlumbing => 'Repair';
-
-  @override
-  String get iconLabelElectricalServices => 'Electrician';
-
-  @override
-  String get iconLabelHandyman => 'Maintenance';
-
-  @override
-  String get iconLabelPets => 'Pets';
-
-  @override
-  String get iconLabelChildCare => 'Baby';
-
-  @override
-  String get iconLabelLocalHospital => 'Hospital';
-
-  @override
-  String get iconLabelMedicalServices => 'Medical';
-
-  @override
-  String get iconLabelLocalPharmacy => 'Pharmacy';
-
-  @override
-  String get iconLabelFitnessCenter => 'Gym';
-
-  @override
-  String get iconLabelSpa => 'Beauty';
-
-  @override
-  String get iconLabelPsychology => 'Therapy';
-
-  @override
-  String get iconLabelFace => 'Skincare';
-
-  @override
-  String get iconLabelContentCut => 'Haircut';
-
-  @override
-  String get iconLabelSchool => 'School';
-
-  @override
-  String get iconLabelLibraryBooks => 'Books';
-
-  @override
-  String get iconLabelComputer => 'Computer';
-
-  @override
-  String get iconLabelPhone => 'Contact';
-
-  @override
-  String get iconLabelLanguage => 'Language';
-
-  @override
-  String get iconLabelScience => 'Science';
-
-  @override
-  String get iconLabelCalculate => 'Calculate';
-
-  @override
-  String get iconLabelBrush => 'Drawing';
-
-  @override
-  String get iconLabelBusiness => 'Business';
-
-  @override
-  String get iconLabelWork => 'Work';
-
-  @override
-  String get iconLabelFlashOn => 'Utilities';
-
-  @override
-  String get iconLabelWifi => 'Wi-Fi';
-
-  @override
-  String get iconLabelPhoneAndroid => 'Phone';
-
-  @override
-  String get iconLabelSmokingRooms => 'Tobacco & alcohol';
-
-  @override
-  String get iconLabelFavorite => 'Donate';
-
-  @override
-  String get iconLabelCategory => 'Other';
-
-  @override
-  String get iconLabelSalary => 'Salary';
-
-  @override
-  String get iconLabelBusinessCenter => 'Business';
-
-  @override
-  String get iconLabelEngineering => 'Engineering';
-
-  @override
-  String get iconLabelDesignServices => 'Design';
-
-  @override
-  String get iconLabelAgriculture => 'Farming';
-
-  @override
-  String get iconLabelConstruction => 'Construction';
-
-  @override
-  String get iconLabelLocalShipping => 'Logistics';
-
-  @override
-  String get iconLabelRestaurantMenu => 'Dining';
-
-  @override
-  String get iconLabelAccountBalance => 'Bank';
-
-  @override
-  String get iconLabelSavings => 'Savings';
-
-  @override
-  String get iconLabelTrendingUp => 'Investment';
-
-  @override
-  String get iconLabelPaid => 'Interest';
-
-  @override
-  String get iconLabelCurrencyExchange => 'Exchange rate';
-
-  @override
-  String get iconLabelWallet => 'Wallet';
-
-  @override
-  String get iconLabelCreditCard => 'Credit card';
-
-  @override
-  String get iconLabelAccountBalanceWallet => 'Balance';
-
-  @override
-  String get iconLabelCardGiftcard => 'Red packet';
-
-  @override
-  String get iconLabelRedeem => 'Bonus';
-
-  @override
-  String get iconLabelEmojiEvents => 'Reward';
-
-  @override
-  String get iconLabelStar => 'Rating';
-
-  @override
-  String get iconLabelGrade => 'Level';
-
-  @override
-  String get iconLabelLoyalty => 'Points';
-
-  @override
-  String get iconLabelVolunteerActivism => 'Gift money';
-
-  @override
-  String get iconLabelCelebration => 'Celebration';
-
-  @override
-  String get iconLabelReceiptLong => 'Reimbursement';
-
-  @override
-  String get iconLabelPartTime => 'Part-time';
-
-  @override
-  String get iconLabelUndo => 'Refund';
-
-  @override
-  String get iconLabelMoney => 'Cash';
-
-  @override
-  String get iconLabelApartment => 'Rent';
-
-  @override
-  String get iconLabelHandshake => 'Partnership';
-
-  @override
-  String get iconLabelHelp => 'Uncategorized';
 
   @override
   String get tooltipSend => 'Send';
@@ -2848,13 +2510,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mineCheckUpdate => 'Check Update';
 
   @override
-  String get helpCenterOpenInBrowser => 'Open in browser';
-
-  @override
-  String get helpCenterLoadFailed =>
-      'Failed to load. Please check your network.';
-
-  @override
   String get helpCenterRetry => 'Retry';
 
   @override
@@ -2952,15 +2607,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryCustomIconCrop => 'Crop Icon';
-
-  @override
-  String get categoryDangerousOperations => 'Dangerous Operations';
-
-  @override
-  String get categoryDeleteTitle => 'Delete Category';
-
-  @override
-  String get categoryDeleteSubtitle => 'Cannot be recovered after deletion';
 
   @override
   String get categorySaveError => 'Save failed';
@@ -3950,9 +3596,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportCsvHeaderAttachments => 'Attachments';
-
-  @override
-  String get exportCsvHeaderCustomFields => 'Custom Fields';
 
   @override
   String get exportShareText => 'PiggyCount Export File';
@@ -5087,10 +4730,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cloudWebdavRemotePathLabel => 'Remote Path';
 
   @override
-  String get cloudWebdavRemotePathHelperText =>
-      'Remote directory path for data storage';
-
-  @override
   String get accountsTitle => 'Asset Management';
 
   @override
@@ -5862,66 +5501,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'PiggyCount is ad-free, subscription-free, and fully open source. All your data stays on your device and is never uploaded to any third-party server.';
 
   @override
-  String get aboutPiggyAssets => 'PiggyAssets';
-
-  @override
-  String get aboutPiggyAssetsSubtitle => 'Visualize your full asset portfolio';
-
-  @override
-  String get aboutPiggyAssetsIntro =>
-      'PiggyCount focuses on daily cash flow; PiggyAssets is its sibling product, focused on asset portfolio visualization: net worth trends across accounts, property / investment / crypto classification, returns, holding period, and allocation breakdown.';
-
-  @override
-  String get aboutPiggyDNS => 'PiggyDNS';
-
-  @override
-  String get aboutPiggyDNSSubtitle =>
-      'Simple and efficient DNS management tool';
-
-  @override
-  String get aboutPiggyDNSIntro =>
-      'Got domains across Cloudflare and Aliyun? PiggyDNS unifies them in one place: batch edit records, A/AAAA toggles, resolution migration, subdomain bulk management — no more switching between provider consoles.';
-
-  @override
-  String get productPromoAndroidTitle => 'Request Beta Access';
-
-  @override
-  String get productPromoAndroidMessage =>
-      'This app is still in closed testing on Google Play — invitation only.\n\nHow to apply: email us with your Google account address (required) and a brief use case (optional). We\'ll reply within 1-3 days and add you to the beta whitelist.';
-
-  @override
-  String get productPromoOpenStore => 'Open in App Store';
-
-  @override
-  String get productPromoTestFlight => 'TestFlight beta';
-
-  @override
-  String get productPromoEmailLabel => 'Application Email (tap to copy)';
-
-  @override
-  String get productPromoCopiedToast => 'Email copied to clipboard';
-
-  @override
-  String get productPromoMailUnavailable =>
-      'No email app detected. The address has been copied — paste it into any mail app to send.';
-
-  @override
-  String get productPromoEmailButton => 'Send Email';
-
-  @override
-  String get productPromoWebsiteButton => 'Visit Website';
-
-  @override
-  String productPromoEmailSubject(String productName) {
-    return 'Beta access request - $productName';
-  }
-
-  @override
-  String productPromoEmailBody(String productName) {
-    return 'Hi,\n\nI\'d like to join the closed beta for $productName on Google Play. My Google account email is:\n\n(please fill in your Gmail / Google account email)\n\nThanks!';
-  }
-
-  @override
   String get logCenterTitle => 'Log Center';
 
   @override
@@ -6523,9 +6102,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiPromptEditTitle => 'Prompt Editor';
 
   @override
-  String get aiPromptEditSubtitle => 'Customize AI bill recognition prompt';
-
-  @override
   String get aiPromptAdvancedSettings => 'Advanced Settings';
 
   @override
@@ -6604,21 +6180,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiPromptVarAccounts => 'User\'s account list (may be empty)';
 
   @override
-  String get aiModelTitle => 'Text Reasoning Model';
-
-  @override
   String get aiVisionModelTitle => 'Vision Model';
-
-  @override
-  String get aiModelFast => 'Faster';
-
-  @override
-  String get aiModelAccurate => 'Accurate';
-
-  @override
-  String aiModelSwitched(String modelName) {
-    return 'Switched to $modelName';
-  }
 
   @override
   String get aiCustomBaseUrlHelper =>
@@ -7177,9 +6739,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attachmentChooseFromGallery => 'Choose from Gallery';
-
-  @override
-  String get attachmentMaxReached => 'Maximum attachments reached';
 
   @override
   String get attachmentDeleteConfirm => 'Delete this attachment?';
@@ -7883,9 +7442,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountMetaInfo => 'Account Info';
-
-  @override
-  String get accountBalanceTrend => 'Balance Trend';
 
   @override
   String get accountCategoryBreakdown => 'Category Breakdown';
@@ -8958,9 +8514,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get commonNoMatches => 'No matches';
-
-  @override
   String attachmentCustomIcons(int count) {
     return 'Custom icons ($count)';
   }
@@ -9793,18 +9346,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savingsGoalSourceManual => 'Manual';
 
   @override
-  String get savingsGoalSourceManualHint =>
-      'Track it yourself with deposit / withdraw.';
-
-  @override
   String get savingsGoalSourceAccount => 'Linked account';
 
   @override
   String get savingsGoalAccount => 'Savings account';
-
-  @override
-  String get savingsGoalAccountHint =>
-      'Progress follows this account\'s balance.';
 
   @override
   String get savingsGoalAccountMissing => 'Account not found';
@@ -9832,12 +9377,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savingsGoalSaved => 'Saved';
-
-  @override
-  String get savingsGoalTarget => 'Target';
-
-  @override
-  String get savingsGoalRemaining => 'Remaining';
 
   @override
   String get savingsGoalAchieved => 'Achieved';
@@ -9953,9 +9492,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get configImportOverwriteWarning =>
       'Importing will overwrite your current settings. Back them up first.';
-
-  @override
-  String get attachmentPreviewCloseSemantics => 'Close attachment preview';
 
   @override
   String get appLockPinLengthTitle => 'PIN length';
