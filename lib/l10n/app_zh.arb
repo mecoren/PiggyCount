@@ -3035,8 +3035,8 @@
     }
   },
   "syncPreviewEntityDeletedHint": "云端已删除，勾选后一并删除本地",
-  "syncSkippedPublishUnselectedDelete": "有 {count} 个账本存在你未勾选的云端删除，已跳过回传（这些删除本轮不会生效，下次同步会再次提示）",
-  "@syncSkippedPublishUnselectedDelete": {
+  "syncSkippedPublishUnselectedChange": "有 {count} 个账本存在你未勾选的云端变更，已跳过回传（这些变更本轮不会生效，下次同步会再次提示）",
+  "@syncSkippedPublishUnselectedChange": {
     "placeholders": {
       "count": {
         "type": "int"

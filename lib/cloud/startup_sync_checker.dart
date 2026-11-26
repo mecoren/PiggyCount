@@ -875,12 +875,18 @@ class StartupSyncChecker {
     return await deps.getAllLedgers();
   }
 
-  /// 阶段 2 回传守卫（致命 S1）：预览存在「用户未勾选的云端删除」时，
+  /// 阶段 2 回传守卫：预览存在「用户未勾选的云端删除」时，
   /// 本地仍保留这些已删实体；照常 merge-then-publish 会把它们随快照推回
   /// 云端并传播到所有设备。代价必须是「本轮指纹不收敛」，而非复活数据。
   ///
   /// 「删除」含交易行与实体（账户/分类/标签/预算/周期规则/汇率覆盖）两
   /// 类 —— 二者都可能被用户拒绝勾选，复活后果一样。
+  ///
+  /// 同类风险还有「用户未勾选的云端新增」：added 是云端独有、本地没有的
+  /// 行；不勾选表示本轮不导入，但照常回传会让本地快照里缺这一行，force
+  /// 上传后云端把它删掉。两者都属于「用户的勾选决定被回传静默反转」，
+  /// 因此共用本守卫。未勾选的 modified 不拦：那是用户选择保留本地值，
+  /// 回传本地正是该选择的落地。
   ///
   /// **三个调用方必须共用这一个判据**：启动检查的「一键应用」/「逐个确认」，
   /// 以及两个手动合并入口（云同步页「下载同步」、账本页对比合并）。手动入口
@@ -889,8 +895,9 @@ class StartupSyncChecker {
   static bool shouldSkipMergePublish({
     required bool previewExists,
     required int unselectedDeletedCount,
+    int unselectedAddedCount = 0,
   }) =>
-      previewExists && unselectedDeletedCount > 0;
+      previewExists && (unselectedDeletedCount + unselectedAddedCount) > 0;
 
   /// 预览里「用户未勾选的云端删除」条数（SYNC-05：deleted 默认不勾选）。
   ///
@@ -898,6 +905,15 @@ class StartupSyncChecker {
   /// `SyncPreview` 实例而不是启动检查内部的中间值。
   static int unselectedDeletedCount(SyncPreview preview) => preview.changes
       .where((ch) => ch.type == SyncChangeType.deleted && !ch.selected)
+      .length;
+
+  /// 预览里「用户未勾选的云端新增」条数。
+  ///
+  /// added = 云端独有、本地没有。不勾选表示本轮不导入，本地仍缺这一行；
+  /// 若照常 force 回传，云端这一行会被本地快照"覆盖没了"——用户只是没
+  /// 导入，并不是要删除云端数据。
+  static int unselectedAddedCount(SyncPreview preview) => preview.changes
+      .where((ch) => ch.type == SyncChangeType.added && !ch.selected)
       .length;
 
   /// 云端发现同名多槽位甄别（两次实测报告 §4.2 共同提出的改进点）。
@@ -1062,7 +1078,7 @@ class StartupSyncChecker {
     // 密钥恢复失败只弹一次提示，避免多个账本失败时连续弹窗
     var recoveryFailedNotified = false;
     // 阶段 1 产出：合并成功的账本（id + name），供阶段 2 统一回传。
-    // 致命 S1：skipPublish 标记该账本存在用户未勾选的云端删除，
+    // 致命 S1：skipPublish 标记该账本存在用户未勾选的云端删除/新增，
     // 阶段 2 必须跳过回传以防已删交易随快照复活传播。
     // 审计 H6：mergedFromFp 记录合并决策所依据的云端内嵌指纹，
     // 回传前做新鲜度校验（云端被并发更新则跳过回传）。
@@ -1146,7 +1162,7 @@ class StartupSyncChecker {
         // 选中，deleted 本地独有交易默认不选，避免破坏性变更静默执行）
         final selected = preview.changes.where((ch) => ch.selected).toList();
         if (selected.isEmpty) {
-          // 全部变更都是未勾选的云端删除 → 100% 待处理，必须记账本标记
+          // 全部变更都未勾选 → 100% 待处理；删除类记入待处理标记
           deps.recordPendingCloudDeletes(
               c.ledger.id, unselectedDeletedCount(preview));
           applied++;
@@ -1167,7 +1183,10 @@ class StartupSyncChecker {
         merged.add((
           cand: c,
           skipPublish: StartupSyncChecker.shouldSkipMergePublish(
-              previewExists: true, unselectedDeletedCount: unselectedDeleted),
+            previewExists: true,
+            unselectedDeletedCount: unselectedDeleted,
+            unselectedAddedCount: unselectedAddedCount(preview),
+          ),
           mergedFromFp: previewResult.cloudFingerprint,
         ));
         successCount++;
@@ -1223,7 +1242,7 @@ class StartupSyncChecker {
       if (entry.skipPublish) {
         publishSkippedCount++;
         deps.log('StartupSyncChecker: 账本 ${entry.cand.ledger.name} 存在未应用的'
-            '云端删除，本轮跳过回传以防删除复活（下次启动将再次提示）');
+            '云端删除/新增，本轮跳过回传（下次启动将再次提示）');
         applied++;
         continue;
       }
@@ -1239,8 +1258,8 @@ class StartupSyncChecker {
     final uploadFailHint =
         uploadFailCount > 0 ? '；$uploadFailCount 个账本回传云端失败，下次启动可能再次提示' : '';
     final publishSkippedHint = publishSkippedCount > 0
-        ? '；$publishSkippedCount 个账本存在你未勾选的云端删除，已跳过回传'
-            '（这些删除本轮不会生效，如需删除请到云同步页手动处理）'
+        ? '；$publishSkippedCount 个账本存在你未勾选的云端变更，已跳过回传'
+            '（这些变更本轮不会生效，如需处理请到云同步页手动操作）'
         : '';
     if (failCount == 0) {
       controller.done('已合并 $successCount 个账本'
@@ -1270,8 +1289,9 @@ class StartupSyncChecker {
     // 阶段 1 产出：合并成功的账本（用户点查看详情并应用 / 空变更元数据
     // 合并 / 旧格式全量替换）。
     // 致命 S1：与 _applyAll 同款守卫 —— 用户在预览弹窗未勾选的云端删除
-    // 会把已删交易留在本地，若照常回传，它们将随快照复活并传播到所有
-    // 设备。skipPublish 标记该账本轮次必须跳过回传。
+    // 会把已删交易留在本地、未勾选的新增则会让本地快照缺行；若照常回传，
+    // 前者随快照复活，后者被本地快照从云端删掉。skipPublish 标记该账本
+    // 轮次必须跳过回传。
     // 审计 H6：mergedFromFp 与 _applyAll 同款回传前新鲜度基线。
     final merged =
         <({LedgerCandidate cand, bool skipPublish, String? mergedFromFp})>[];
@@ -1347,14 +1367,16 @@ class StartupSyncChecker {
                 )
                 .timeout(_applyTimeout);
             deps.runAfterDownload();
-            // S1 守卫：统计用户未勾选的云端删除（对齐 _applyAll）
+            // S1 守卫：统计用户未勾选的云端删除/新增（对齐 _applyAll）
             final unselectedDeleted = unselectedDeletedCount(preview);
             deps.recordPendingCloudDeletes(c.ledger.id, unselectedDeleted);
             merged.add((
               cand: c,
               skipPublish: StartupSyncChecker.shouldSkipMergePublish(
-                  previewExists: true,
-                  unselectedDeletedCount: unselectedDeleted),
+                previewExists: true,
+                unselectedDeletedCount: unselectedDeleted,
+                unselectedAddedCount: unselectedAddedCount(preview),
+              ),
               mergedFromFp: previewResult.cloudFingerprint,
             ));
             deps.showLegacyInfo(
@@ -1410,8 +1432,9 @@ class StartupSyncChecker {
   /// 批量回传合并成功的账本（confirmEach 阶段 2）
   ///
   /// 回传失败不中断剩余账本，仅记日志（下次启动会再次提示，可重试）。
-  /// S1 守卫：存在用户未勾选的云端删除时跳过回传，防止已删交易随快照
-  /// 复活传播（与 _applyAll 阶段 2 同语义）。
+  /// S1 守卫：存在用户未勾选的云端删除/新增时跳过回传，防止已删数据随
+  /// 快照复活、或未导入的云端新增被本地快照"覆盖删除"（与 _applyAll 阶段 2
+  /// 同语义）。
   /// 审计 H6：回传前新鲜度校验与 _applyAll 同款。
   Future<void> _publishMerged(
       List<({LedgerCandidate cand, bool skipPublish, String? mergedFromFp})>
@@ -1419,7 +1442,7 @@ class StartupSyncChecker {
     for (final entry in merged) {
       if (entry.skipPublish) {
         deps.log('StartupSyncChecker: 账本 ${entry.cand.ledger.name} 存在未应用'
-            '的云端删除，本轮跳过回传以防删除复活（下次启动将再次提示）');
+            '的云端删除/新增，本轮跳过回传（下次启动将再次提示）');
         continue;
       }
       await _publishAfterMerge(entry.cand.ledger.id, entry.cand.ledger.name,

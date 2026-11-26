@@ -12818,11 +12818,11 @@ abstract class AppLocalizations {
   /// **'Deleted on the other device; tick to delete locally too'**
   String get syncPreviewEntityDeletedHint;
 
-  /// No description provided for @syncSkippedPublishUnselectedDelete.
+  /// No description provided for @syncSkippedPublishUnselectedChange.
   ///
   /// In en, this message translates to:
-  /// **'{count} ledger(s) had cloud deletions you did not tick, so they were not uploaded. Those deletions did not take effect this round and will be offered again next sync.'**
-  String syncSkippedPublishUnselectedDelete(int count);
+  /// **'{count} ledger(s) had cloud changes you did not tick, so they were not uploaded. Those changes did not take effect this round and will be offered again next sync.'**
+  String syncSkippedPublishUnselectedChange(int count);
 
   /// No description provided for @syncEntityKindAccount.
   ///

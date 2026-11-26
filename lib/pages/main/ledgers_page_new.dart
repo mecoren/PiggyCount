@@ -1209,12 +1209,14 @@ class _LedgersPageNewState extends ConsumerState<LedgersPageNew> {
 
       // S1 守卫（手动入口版）：用户未勾选的云端删除（交易行 + 账户/分类/
       // 标签/预算/周期规则/汇率覆盖等实体）本轮不生效，照常 force 回传会把
-      // 残留推回云端 → 删除被"复活"并传播到所有设备。判据与启动检查同源。
+      // 残留推回云端 → 删除被"复活"；未勾选的云端新增则会让本地快照缺行，
+      // 回传后把云端那一行删掉。判据与启动检查同源。
       final skipPublish = StartupSyncChecker.shouldSkipMergePublish(
-        previewExists: previewResult.preview != null,
-        unselectedDeletedCount: previewResult.preview == null
-            ? 0
-            : StartupSyncChecker.unselectedDeletedCount(previewResult.preview!),
+        previewExists: true,
+        unselectedDeletedCount:
+            StartupSyncChecker.unselectedDeletedCount(preview),
+        unselectedAddedCount:
+            StartupSyncChecker.unselectedAddedCount(preview),
       );
 
       // merge-then-publish：合并成功后 force 回传收敛云端指纹
@@ -1237,7 +1239,7 @@ class _LedgersPageNewState extends ConsumerState<LedgersPageNew> {
       showToast(
         context,
         skipPublish
-            ? '${l10n.syncPreviewApplied(appliedCount)}\n${l10n.syncSkippedPublishUnselectedDelete(1)}'
+            ? '${l10n.syncPreviewApplied(appliedCount)}\n${l10n.syncSkippedPublishUnselectedChange(1)}'
             : l10n.syncPreviewApplied(appliedCount),
       );
     } catch (e) {

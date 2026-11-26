@@ -7155,8 +7155,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Deleted on the other device; tick to delete locally too';
 
   @override
-  String syncSkippedPublishUnselectedDelete(int count) {
-    return '$count ledger(s) had cloud deletions you did not tick, so they were not uploaded. Those deletions did not take effect this round and will be offered again next sync.';
+  String syncSkippedPublishUnselectedChange(int count) {
+    return '$count ledger(s) had cloud changes you did not tick, so they were not uploaded. Those changes did not take effect this round and will be offered again next sync.';
   }
 
   @override

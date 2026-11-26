@@ -3,7 +3,7 @@ import 'package:piggycount/cloud/startup_sync_checker.dart';
 import 'package:piggycount/cloud/sync_diff_service.dart';
 
 void main() {
-  group('shouldSkipMergePublish（致命 S1 删除复活防线）', () {
+  group('shouldSkipMergePublish（回传反转守卫）', () {
     test('存在未勾选的云端删除 → 跳过回传', () {
       expect(
         StartupSyncChecker.shouldSkipMergePublish(
@@ -11,17 +11,31 @@ void main() {
         isTrue,
       );
     });
-    test('全部删除已被勾选应用 → 正常回传', () {
+    test('存在未勾选的云端新增 → 跳过回传', () {
       expect(
         StartupSyncChecker.shouldSkipMergePublish(
-            previewExists: true, unselectedDeletedCount: 0),
+            previewExists: true,
+            unselectedDeletedCount: 0,
+            unselectedAddedCount: 1),
+        isTrue,
+        reason: 'added 是云端独有、本地没有的行；不导入就回传会把云端这一行删掉',
+      );
+    });
+    test('未勾选的修改不拦回传（用户选择保留本地值）', () {
+      expect(
+        StartupSyncChecker.shouldSkipMergePublish(
+            previewExists: true,
+            unselectedDeletedCount: 0,
+            unselectedAddedCount: 0),
         isFalse,
       );
     });
     test('旧格式全量替换路径(preview 为空)不受守卫影响', () {
       expect(
         StartupSyncChecker.shouldSkipMergePublish(
-            previewExists: false, unselectedDeletedCount: 0),
+            previewExists: false,
+            unselectedDeletedCount: 0,
+            unselectedAddedCount: 0),
         isFalse,
       );
     });
@@ -84,12 +98,45 @@ void main() {
       );
     });
 
-    test('只含新增/修改时不计入（无删除就不该拦回传）', () {
+    test('只含修改时不计入删除计数', () {
       final preview = previewOf([
-        SyncChange(type: SyncChangeType.added),
-        SyncChange(type: SyncChangeType.modified),
+        SyncChange(type: SyncChangeType.modified, selected: false),
       ]);
       expect(StartupSyncChecker.unselectedDeletedCount(preview), 0);
+    });
+  });
+
+  group('unselectedAddedCount（未导入的云端新增也计入回传守卫）', () {
+    SyncPreview previewOf(List<SyncChange> changes) =>
+        SyncPreview(changes: changes);
+
+    test('added 未勾选 → 计数 1 且守卫生效', () {
+      final preview = previewOf([
+        SyncChange(type: SyncChangeType.added, selected: false),
+      ]);
+      final n = StartupSyncChecker.unselectedAddedCount(preview);
+      expect(n, 1);
+      expect(
+        StartupSyncChecker.shouldSkipMergePublish(
+            previewExists: true,
+            unselectedDeletedCount: 0,
+            unselectedAddedCount: n),
+        isTrue,
+      );
+    });
+
+    test('added 已勾选 → 计数 0，正常回传', () {
+      final preview = previewOf([
+        SyncChange(type: SyncChangeType.added, selected: true),
+      ]);
+      expect(StartupSyncChecker.unselectedAddedCount(preview), 0);
+    });
+
+    test('modified 未勾选不计入新增计数', () {
+      final preview = previewOf([
+        SyncChange(type: SyncChangeType.modified, selected: false),
+      ]);
+      expect(StartupSyncChecker.unselectedAddedCount(preview), 0);
     });
   });
 }

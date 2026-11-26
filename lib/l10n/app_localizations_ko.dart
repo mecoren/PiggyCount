@@ -6945,8 +6945,8 @@ class AppLocalizationsKo extends AppLocalizations {
       '클라우드에서 삭제된 항목입니다. 체크하면 로컬도 함께 삭제됩니다';
 
   @override
-  String syncSkippedPublishUnselectedDelete(int count) {
-    return '체크하지 않은 클라우드 삭제가 있는 가계부 $count개는 업로드하지 않았습니다. 해당 삭제는 이번에 반영되지 않으며 다음 동기화에서 다시 안내됩니다.';
+  String syncSkippedPublishUnselectedChange(int count) {
+    return '체크하지 않은 클라우드 변경이 있는 가계부 $count개는 업로드하지 않았습니다. 해당 변경은 이번에 반영되지 않으며 다음 동기화에서 다시 안내됩니다.';
   }
 
   @override

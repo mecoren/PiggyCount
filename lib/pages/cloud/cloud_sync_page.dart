@@ -1507,6 +1507,11 @@ class _CloudSyncPageState extends ConsumerState<CloudSyncPage> {
                                                           .unselectedDeletedCount(
                                                     preview,
                                                   ),
+                                                  unselectedAddedCount:
+                                                      StartupSyncChecker
+                                                          .unselectedAddedCount(
+                                                    preview,
+                                                  ),
                                                 )) {
                                                   skipPublishLedgerIds
                                                       .add(ledger.id);
@@ -1690,7 +1695,7 @@ class _CloudSyncPageState extends ConsumerState<CloudSyncPage> {
                                           context,
                                           title: l10n.mineDownloadComplete,
                                           message: skippedPublishCount > 0
-                                              ? '${l10n.mineDownloadResult(totalInserted)}\n\n${l10n.syncSkippedPublishUnselectedDelete(skippedPublishCount)}'
+                                              ? '${l10n.mineDownloadResult(totalInserted)}\n\n${l10n.syncSkippedPublishUnselectedChange(skippedPublishCount)}'
                                               : l10n.mineDownloadResult(
                                                   totalInserted),
                                         );
