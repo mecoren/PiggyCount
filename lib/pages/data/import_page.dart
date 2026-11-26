@@ -28,8 +28,6 @@ class ImportPage extends ConsumerStatefulWidget {
 }
 
 class _ImportPageState extends ConsumerState<ImportPage> {
-  final _controller = TextEditingController();
-  final bool _hasHeader = true;
   PlatformFile? _picked;
   bool _reading = false;
   double? _readProgress; // 0~1
@@ -181,19 +179,17 @@ class _ImportPageState extends ConsumerState<ImportPage> {
   }
 
   Future<void> _onImport() async {
-    String csvText = _controller.text.trim();
-    if (_picked != null) {
-      csvText = await _readFileStreaming(_picked!);
-      if (!mounted) return;
-    }
-    if (csvText.isEmpty) return; // 可能读取被取消
+    final picked = _picked;
+    if (picked == null) return;
+    final csvText = await _readFileStreaming(picked);
     if (!mounted) return;
+    if (csvText.isEmpty) return; // 可能读取被取消
     // 跳转到确认映射页，批量导入在新页面执行
     await Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => ImportConfirmPage(
           csvText: csvText,
-          hasHeader: _hasHeader,
+          hasHeader: true,
           billType: _billType,
         ),
       ),

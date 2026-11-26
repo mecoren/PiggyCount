@@ -1,8 +1,8 @@
 /// PDF 报表的数据模型：**不含** `pdf` 包依赖，便于单测直接构造夹具。
 ///
 /// 为什么单独一层：报表的取数（SQL）与排版（pdf 包）是两件容易各自出错的事。
-/// 取数用 `test/services/pdf_report_service_test.dart` 钉在 Drift 内存库上，
-/// 排版用 `test/services/pdf_report_document_test.dart` 拿手写夹具跑通；
+/// 取数用 `test/services/export/pdf_report_service_test.dart` 钉在 Drift 内存库上，
+/// 排版用 `test/services/export/pdf_report_document_test.dart` 拿手写夹具跑通；
 /// 两边都只依赖这一层纯数据，不必为了测排版去搭数据库。
 ///
 /// 统计口径全部沿用既有 SQL 聚合（[AnalyticsAmountMetric.sqlExpr] +

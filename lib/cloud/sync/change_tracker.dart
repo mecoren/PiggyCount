@@ -52,7 +52,7 @@ class ChangeTracker {
 
   /// M2（audit）：server pull 标记专用 action 值。
   ///
-  /// [recordPulledFromServer] 写入的"server 已有此实体"防重推标记此前借用
+  /// 历史 pull-apply 路径写入的"server 已有此实体"防重推标记此前借用
   /// 业务值 'upsert'，与真实业务变更无法区分 —— Path A 快照上传后的
   /// [cleanupPushedChanges]（7 天清理）会把这类标记当普通已推送行删掉，
   /// 之后 Path B 的 legacy backfill 扫不到它们 → 把 server 已知实体重新
@@ -237,50 +237,6 @@ class ChangeTracker {
     onLocalContentGeneration?.call(null);
   }
 
-  /// 登记一个**从 server pull 拉下来**的实体在本地的状态。
-  ///
-  /// 写入一条 `local_changes` 行,**pushedAt 设为 now**(表示"server 已有此
-  /// 实体,本地不需要再推")。
-  ///
-  /// 目的:fullPush 路径上 [SyncEngine._backfillLegacyUserGlobalChanges]
-  /// 通过扫 local_changes 来识别"哪些 user-global 实体已知"。pull apply 进
-  /// 来的实体如果不登记,legacy backfill 会误判为"v18→v19 老数据"并补登记 →
-  /// 第二台设备同步时把 server 已有的 user-global 实体重新推一遍 → server
-  /// sync_changes 表 2x 膨胀。
-  ///
-  /// **幂等**:同一 (entityType, entitySyncId) 多次调用只插一次(同 entity
-  /// 通过 apply update 多次也不会挤爆表)。
-  ///
-  /// M2：action 使用专用值 [serverMarkerAction]（不再借用业务值 'upsert'），
-  /// 使 [cleanupPushedChanges] 能豁免这类标记，防止防重推标记被 7 天清理
-  /// 误删后触发重复推送膨胀。
-  Future<void> recordPulledFromServer({
-    required String entityType,
-    required int entityId,
-    required String entitySyncId,
-    required int ledgerId,
-  }) async {
-    final existing = await (db.select(db.localChanges)
-          ..where((c) =>
-              c.entityType.equals(entityType) &
-              c.entitySyncId.equals(entitySyncId))
-          ..limit(1))
-        .getSingleOrNull();
-    if (existing != null) return;
-
-    final now = DateTime.now();
-    await db.into(db.localChanges).insert(LocalChangesCompanion.insert(
-      entityType: entityType,
-      entityId: entityId,
-      entitySyncId: entitySyncId,
-      ledgerId: ledgerId,
-      action: serverMarkerAction,
-      pushedAt: d.Value(now),
-    ));
-    logger.debug('ChangeTracker',
-        'pulled-from-server marker: $entityType($entitySyncId)');
-  }
-
   /// 获取所有未推送的变更
   Future<List<LocalChange>> getUnpushedChanges() async {
     return await (db.select(db.localChanges)
@@ -342,14 +298,12 @@ class ChangeTracker {
   /// - [serverMarkerAction] 标记行：[markerRetention]（默认 30 天）
   ///
   /// 审计 T7：标记行此前**永久豁免**清理 —— 每个被 pull 过的实体留一行
-  /// 永不删除。其消费方只有 Path B 的 legacy backfill 防重推扫描；现在
-  /// 改为更长保留窗的折中：
-  /// - 窗口内行为不变（防重推保护有效）；
-  /// - 过期删除后，若实体再次经 pull 会被 [recordPulledFromServer] 幂等
-  ///   重建（它按 (entityType, entitySyncId) 预检去重）；最坏后果是
-  ///   legacy backfill 对「窗口外且此后不再变更」的实体重推一次 ——
-  ///   服务端幂等，仅带宽浪费，换取表有界增长。
-  /// （原路径 B 已整体下线;本清理逻辑保留供快照同步的 pushed_at 标记消费。）
+  /// 永不删除。其消费方只有已下线的 Path B legacy backfill 防重推扫描；
+  /// 现在改为更长保留窗的折中：标记行按 [markerRetention] 清理，过期后
+  /// 最坏后果只是历史 backfill 对「窗口外且此后不再变更」的实体重推一次
+  /// —— 服务端幂等，仅带宽浪费，换取表有界增长。
+  /// （原路径 B 已整体下线；本清理逻辑保留，用于清理历史遗留的
+  /// server_marker 行与快照同步的 pushed_at 标记。）
   Future<int> cleanupPushedChanges({
     Duration retention = const Duration(days: 7),
     Duration markerRetention = const Duration(days: 30),

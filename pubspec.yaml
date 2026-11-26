@@ -18,9 +18,6 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  # @immutable 注解（encryption_settings 等）显式声明，消除
-  # depend_on_referenced_packages（经 flutter SDK 传递可用，lint 要求直声明）
-  meta: ^1.16.0
   # 3.4.3（2026-10-06 批次E）：2.x → 3.x 的破坏性变更主要靠官方 legacy 入口
   # 平滑过渡（StateProvider / StateNotifierProvider 已移入
   # package:flutter_riverpod/legacy.dart），其余为 Ref 泛型化等签名调整。
@@ -55,15 +52,6 @@ dependencies:
   # `flutter.*` 偏好项（该调用只遍历键名、不解码值，是坏数据下唯一能自救的
   # 入口）。仅此一处使用，勿扩散。
   shared_preferences_platform_interface: ^2.4.2
-  # 停 7.3.1（2026-10-06 实测）：7.3.2 起依赖 nm ^0.6.0 → dbus ^0.8.0，而
-  # flutter_local_notifications 22.x 的 Linux 实现（flutter_local_notifications_linux
-  # 8.0.1）仍依赖 dbus ^0.7.8，两版 dbus 无法共存。7.3.2 相对 7.3.1 只是 Linux 侧
-  # 的 nm 探测改进，对本项目（Android/iOS）无实际影响。
-  # 批次E 补充：`flutter pub outdated` 会把 7.3.2 报成 Resolvable，但实际执行
-  # `flutter pub upgrade connectivity_plus` 仍因上述 dbus 冲突失败——该列只做单包
-  # 可行性估计，不作准。官方给的出路是升 flutter_local_notifications ^23.0.0-dev.3
-  # （预发布版），本项目不采用。
-  connectivity_plus: ^7.3.1
   csv: ^8.0.0
   # 批次8：12.x 之前锁 win32 ^5.9，与 share_plus 13 / package_info_plus 10 /
   # flutter_secure_storage 11 的 win32 ^6 互斥；13.x 才改用 win32 ^6。
@@ -125,8 +113,6 @@ dependencies:
     path: packages/flutter_ai_kit
   flutter_ai_kit_zhipu:
     path: packages/flutter_ai_kit_zhipu
-  flutter_ai_kit_openai:
-    path: packages/flutter_ai_kit_openai
   flutter_cloud_sync:
     path: packages/flutter_cloud_sync
   flutter_cloud_sync_supabase:
@@ -148,8 +134,6 @@ dependencies:
   quick_actions: ^1.1.0
   table_calendar: ^3.1.0
   local_auth: ^3.0.2
-  webview_flutter: ^4.13.0
-  webview_flutter_wkwebview: ^3.23.0
   country_flags: ^4.1.2
   jovial_svg: ^1.1.29
   # E2EE 同步加密: AES-256-GCM + Argon2id (pure Dart, 全平台)
@@ -265,12 +249,8 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
-    - assets/logo.svg
-    - assets/piggy.svg
+    # 与 PiggyIcon 共用同一份文件；icon_master.png 字节相同，仅作设计源留在仓库，不打包。
     - assets/logo2.png
-    - assets/logo_216.png
-    - assets/logo_512.png
-    - assets/icon/icon_master.png
     - assets/icons/
     - assets/icons/social/
     - assets/images/

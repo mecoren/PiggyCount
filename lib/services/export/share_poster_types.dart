@@ -19,39 +19,6 @@ enum PosterType {
   userProfile,
 }
 
-/// 海报类型扩展 - 用于UI展示
-extension PosterTypeExtension on PosterType {
-  String get displayName {
-    switch (this) {
-      case PosterType.yearSummary:
-        return '年度总结';
-      case PosterType.monthSummary:
-        return '月度总结';
-      case PosterType.ledgerSummary:
-        return '账本总结';
-      case PosterType.appPromo:
-        return '分享应用';
-      case PosterType.userProfile:
-        return '我的档案';
-    }
-  }
-
-  String get description {
-    switch (this) {
-      case PosterType.yearSummary:
-        return '分享你的年度记账成就';
-      case PosterType.monthSummary:
-        return '分享你的月度财务报告';
-      case PosterType.ledgerSummary:
-        return '分享你的账本统计';
-      case PosterType.appPromo:
-        return '推荐小猪记账给好友';
-      case PosterType.userProfile:
-        return '分享你的记账档案';
-    }
-  }
-}
-
 /// 年度总结海报数据
 class YearSummaryPosterData {
   /// 年份

@@ -8,7 +8,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 
 import 'package:piggycount/l10n/app_localizations.dart';
 import 'package:piggycount/pages/settings/about_page.dart';
@@ -84,8 +83,7 @@ void main() {
 
     expect(find.textContaining('ICP'), findsNothing);
     expect(find.textContaining('备'), findsNothing);
-    // 隐私政策页整体下线：关于页不再有这个入口，也没有 WebView 兜底页
+    // 隐私政策页整体下线：关于页不再有这个入口
     expect(find.text('隐私政策'), findsNothing);
-    expect(find.byType(WebViewWidget), findsNothing);
   });
 }

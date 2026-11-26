@@ -38,30 +38,3 @@ extension UIScaleBorderRadius on BorderRadius {
     return UIScaleService.scaleBorderRadius(context, this, userScale);
   }
 }
-
-/// 便捷的UI缩放混入类
-mixin UIScaleMixin {
-  /// 缩放数值
-  double scale(BuildContext context, WidgetRef ref, double value) {
-    final userScale = ref.watch(effectiveFontScaleProvider);
-    return UIScaleService.scale(context, value, userScale);
-  }
-
-  /// 缩放边距
-  EdgeInsets scaleEdgeInsets(BuildContext context, WidgetRef ref, EdgeInsets insets) {
-    final userScale = ref.watch(effectiveFontScaleProvider);
-    return UIScaleService.scaleEdgeInsets(context, insets, userScale);
-  }
-
-  /// 缩放圆角
-  BorderRadius scaleBorderRadius(BuildContext context, WidgetRef ref, BorderRadius radius) {
-    final userScale = ref.watch(effectiveFontScaleProvider);
-    return UIScaleService.scaleBorderRadius(context, radius, userScale);
-  }
-
-  /// 获取最终缩放因子
-  double getScaleFactor(BuildContext context, WidgetRef ref) {
-    final userScale = ref.watch(effectiveFontScaleProvider);
-    return UIScaleService.getFinalScaleFactor(context, userScale);
-  }
-}

@@ -38,7 +38,8 @@ Future<({String name, String currency, int monthStartDay})?>
 }) async {
   String currency = initialCurrency ?? 'CNY';
   int monthStartDay = initialMonthStartDay ?? 1;
-  final nameCtrl = TextEditingController(text: initialName ?? '');
+  // 用闭包变量跟踪输入，避免在局部创建 TextEditingController 后漏掉 dispose。
+  var nameText = initialName ?? '';
 
   final ok = await showDialog<bool>(
     context: context,
@@ -52,12 +53,13 @@ Future<({String name, String currency, int monthStartDay})?>
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TextField(
-                controller: nameCtrl,
+              TextFormField(
+                initialValue: nameText,
                 decoration: piggyOutlinedDecoration(
                   ctx,
                   label: AppLocalizations.of(ctx).ledgersName,
                 ),
+                onChanged: (v) => nameText = v,
               ),
               const SizedBox(height: PiggyDimens.p12),
               ListTile(
@@ -123,9 +125,9 @@ Future<({String name, String currency, int monthStartDay})?>
     },
   );
 
-  if (ok == true && nameCtrl.text.trim().isNotEmpty) {
+  if (ok == true && nameText.trim().isNotEmpty) {
     return (
-      name: nameCtrl.text.trim(),
+      name: nameText.trim(),
       currency: currency,
       monthStartDay: monthStartDay
     );

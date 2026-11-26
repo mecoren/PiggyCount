@@ -195,27 +195,3 @@ enum AICapabilityType {
   /// 语音转文字
   speech,
 }
-
-extension AICapabilityTypeExtension on AICapabilityType {
-  String get displayName {
-    switch (this) {
-      case AICapabilityType.text:
-        return '文本对话';
-      case AICapabilityType.vision:
-        return '图片理解';
-      case AICapabilityType.speech:
-        return '语音转文字';
-    }
-  }
-
-  String get icon {
-    switch (this) {
-      case AICapabilityType.text:
-        return '💬';
-      case AICapabilityType.vision:
-        return '🖼️';
-      case AICapabilityType.speech:
-        return '🎤';
-    }
-  }
-}

@@ -602,6 +602,7 @@ class _AmountEditorSheetState extends ConsumerState<AmountEditorSheet> {
     HardwareKeyBridge.setCaptureOwner(this, false);
     FocusManager.instance.removeListener(_updateKeyCapture);
     _noteFocusNode.dispose();
+    _noteCtrl.dispose();
     super.dispose();
   }
 
@@ -702,22 +703,24 @@ class _AmountEditorSheetState extends ConsumerState<AmountEditorSheet> {
 
   Future<void> _editRate() async {
     final l10n = AppLocalizations.of(context);
-    final ctrl = TextEditingController(
-        text: _rateStr ?? _currentRate()?.toStringAsPrecision(6) ?? '');
+    // 用 TextFormField(initialValue) 跟踪输入，避免在局部创建
+    // TextEditingController 而在弹窗关闭后漏掉 dispose。
+    var rateText = _rateStr ?? _currentRate()?.toStringAsPrecision(6) ?? '';
     final entered = await showDialog<String>(
       context: context,
       builder: (dctx) => AppDialogShell(
         wide: true,
         title: Text(l10n.txRateLabel),
-        content: TextField(
-          controller: ctrl,
+        content: TextFormField(
+          initialValue: rateText,
           autofocus: true,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: piggyOutlinedDecoration(
-            context,
+            dctx,
             hint:
                 '1 ${_txCurrency()} = ? ${ref.read(currentLedgerCurrencyProvider)}',
           ),
+          onChanged: (v) => rateText = v,
         ),
         actions: [
           TextButton(
@@ -725,7 +728,7 @@ class _AmountEditorSheetState extends ConsumerState<AmountEditorSheet> {
             child: Text(AppLocalizations.of(dctx).commonCancel),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(dctx, ctrl.text.trim()),
+            onPressed: () => Navigator.pop(dctx, rateText.trim()),
             child: Text(AppLocalizations.of(dctx).commonConfirm),
           ),
         ],
