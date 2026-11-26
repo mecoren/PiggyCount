@@ -207,9 +207,11 @@ class SyncDiffService {
         await repo.getTransactionsByLedger(ledgerId);
 
     // M1 空快照守卫：云端 items 为空（缺失/损坏/被清空）无法区分
-    // 「云端合法清空」与「快照异常」，一律拒绝 diff（返回 null）。
-    // 调用方降级走全量替换确认路径，该路径另有 restoreLedgerFromJson
-    // 的空快照守卫，两层守卫共同防止「全部本地交易被误标 deleted 一键应用」。
+    // 「云端合法清空」与「快照异常」，一律拒绝 diff（返回 null），否则全部
+    // 本地交易被误标 deleted，一键应用即全量误删。
+    // 注意：TransactionsSyncManager.downloadAndPreview 会把这个 null 识别为
+    // 空快照并显式失败（抛 CloudSyncException）；**不得**把它当旧格式走
+    // 全量替换 + force 回传，否则本地快照会把对端已删数据复活回云端。
     if (cloudTransactions.isEmpty && local.isNotEmpty) {
       logger.warning('SyncDiff',
           '云端交易列表为空但本地有 ${local.length} 条，拒绝计算 diff（防误删）');

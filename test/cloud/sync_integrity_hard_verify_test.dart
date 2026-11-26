@@ -157,6 +157,27 @@ String _legacySnapshot({required int ledgerId, required String note}) {
   return jsonEncode(map);
 }
 
+/// 空 items 快照：v6+ 合法格式（含 version / syncId 契约），但没有任何交易。
+///
+/// 用来钉住「空快照被误当旧格式」的回归：预览层必须显式失败，调用方不得
+/// 走全量替换 + force 回传（那会把本地快照写回云端，复活对端已删数据）。
+String _emptySnapshot({required int ledgerId}) {
+  final payload = <String, dynamic>{
+    'version': kSnapshotFormatVersion,
+    'exportedAt': '2026-09-09T00:00:00Z',
+    'ledgerId': ledgerId,
+    'ledgerName': 'test',
+    'currency': 'CNY',
+    'count': 0,
+    'accounts': const [],
+    'categories': const [],
+    'tags': const [],
+    'items': const [],
+  };
+  payload['contentFingerprint'] = contentFingerprintFromMap(payload);
+  return jsonEncode(payload);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   SharedPreferences.setMockInitialValues({});
@@ -337,6 +358,26 @@ void main() {
 
       expect(result, isNotNull,
           reason: '冲突框里「对比合并」走的就是预览链路，阻断等于把用户的出路全堵死');
+      expect(storage.downloadCallCount, 1);
+    });
+
+    test('v6+ 空交易快照 + 本地非空 → 显式抛异常，不当作旧格式', () async {
+      await seedLedger(1);
+      await db.into(db.transactions).insert(TransactionsCompanion.insert(
+            ledgerId: 1,
+            type: 'expense',
+            amount: 10,
+            syncId: const d.Value('local-tx'),
+          ));
+      final storage = _ScriptedStorage([_emptySnapshot(ledgerId: 1)]);
+      final tsm = buildTsm(storage);
+
+      await expectLater(
+        tsm.downloadAndPreview(ledgerId: 1),
+        throwsA(isA<fcs.CloudSyncException>()),
+        reason: '空快照无法区分「云端合法清空」与「快照损坏」，必须中止；'
+            '若返回 preview==null，调用方会走全量替换 + force 回传复活对端删除',
+      );
       expect(storage.downloadCallCount, 1);
     });
   });

@@ -2324,8 +2324,11 @@ class TransactionsSyncManager implements SyncService {
   /// 下载云端数据并计算 diff 预览
   ///
   /// 返回 (preview, importData, jsonVersion) 或 null（云端无数据）
-  /// - preview 为 null 表示无法计算 diff（旧格式），应走全量替换
+  /// - preview 为 null 表示**旧格式**（v5 及以下，无 syncId），应走全量替换
   /// - preview 不为 null 表示可以预览
+  /// - 云端为 v6+ 但交易为空、本地非空时抛 `CloudSyncException`（空快照无法
+  ///   区分「云端合法清空」与「快照损坏」），调用方必须按失败处理，**不得**
+  ///   走全量替换或 force 回传，否则会复活对端已删数据。
   Future<
       ({
         SyncPreview? preview,
@@ -2399,9 +2402,24 @@ class TransactionsSyncManager implements SyncService {
           cloudFingerprint: cloudFingerprint,
         );
       }
+
+      // v6+ 却算不出 diff：computeDiff 只在「云端交易为空但本地非空」的
+      // 空快照守卫命中时返回 null（v6+ 交易必带 syncId）。
+      // 不能把这个 null 当旧格式 —— 调用方会走「全量替换确认 + force 回传」，
+      // 而替换实际被 data_import_service 的空快照守卫拒绝（返回 null，不抛
+      // 错），随后 merge-then-publish 会把本地旧快照写回云端，对端刚删的
+      // 数据就此复活且指纹重新一致、永不收敛。故显式失败，让调用方中止。
+      if (importData.transactions.isEmpty) {
+        throw fcs.CloudSyncException(
+          '云端快照没有任何交易记录，无法区分「云端已清空」与「快照损坏」；'
+          '为避免误删本地数据或把本地数据覆盖回云端，已中止本次同步预览。'
+          '请确认其他设备是否刚清空账本，再选择上传或下载。',
+        );
+      }
     }
 
-    // 旧格式或无法计算 diff
+    // 旧格式（v5 及以下）：无 syncId / 无逐条 diff 能力，由调用方确认后
+    // 走全量替换。
     return (
       preview: null,
       importData: importData,
